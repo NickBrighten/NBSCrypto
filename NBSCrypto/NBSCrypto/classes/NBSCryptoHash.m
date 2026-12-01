@@ -1092,141 +1092,135 @@ unsigned long _outputLengthMAC;
 
 + (NSString *)hashPasswordWithARGON2:(NSString *)s setARGON2Type:(NBSCrypto_ARGON2_TYPE)t setCost:(int)c setIterations:(int)i setParallelismFactor:(int)p setOutputLength:(unsigned long)oLM
 {
-    if(i >= 20){i = 20;}
-    if(oLM >= 128){oLM = 128;}
+    if (!s) return @"";
+
+    if (i < 1) i = 1;
+    if (i > 20) i = 20;
+    if (p < 1) p = 1;
+    if (c < 8 * p) c = 8 * p;
+    if (oLM < 4) oLM = 32;
+    if (oLM > 128) oLM = 128;
 
     NSString *r=@"";
-    NBSCryptoHash *ch = [[self alloc] init];
-
     NSString *sKEY=[s stringByAppendingString:[_HEX_PADDING objectAtIndex:0]];
-    sKEY = [ch _paddingString:sKEY withLength:oLM];
 
     char *key = (char*)[sKEY UTF8String];
     char *salt = (char*)generateSaltOrPassword(16, 2);
 
-
+    if (!key || !salt) {
+	free(salt);
+	return @"";
+    }
 
     unsigned int hashoutlen = (unsigned int)oLM;
-    unsigned int lanes = 1;
     argon2_type type = (int)t;
     unsigned int version = ARGON2_VERSION_NUMBER;
-    size_t keylen = 0, saltlen = 0, encodedlen;
+    size_t keylen = strlen(key);
+    size_t saltlen = 16;
 
-    unsigned char *hashout = NULL;
-    char *encoded = NULL;
+    size_t encodedlen = argon2_encodedlen((unsigned int)i, (unsigned int)c, (unsigned int)p, (unsigned int)saltlen, hashoutlen, type);
+    char *encoded = calloc(encodedlen + 1, 1);
+    if (!encoded) {
+	free(salt);
+	return @"";
+    }
 
-
-    if(key){	keylen	= strlen(key);}
-    if(salt){	saltlen	= strlen(salt);}
-
-    encodedlen = argon2_encodedlen((unsigned int)i, (unsigned int)c, lanes, (unsigned int)saltlen, hashoutlen, type);
-    encoded = malloc(encodedlen + 1);
-    argon2_hash_password((unsigned int)i, (unsigned int)c, (unsigned int)p, key, keylen, salt, saltlen, hashout, hashoutlen, encoded, encodedlen, type, version);
-
-    r = [r stringByAppendingFormat:@"%s", encoded];
+    int status = argon2_hash_password((unsigned int)i, (unsigned int)c, (unsigned int)p, key, keylen, salt, saltlen, NULL, hashoutlen, encoded, encodedlen, type, version);
+    if (status == NBSCrypto_OK) {
+	r = [r stringByAppendingFormat:@"%s", encoded];
+    } else {
+	r = @"";
+    }
 
     free(encoded);
+    free(salt);
+
     return r;
 }
 
 + (BOOL)validatePasswordWithARGON2:(NSString *)s setHASH:(NSString *)h
 {
-    NBSCryptoHash *ch = [[self alloc] init];
-
-    NSString *sKEY=[s stringByAppendingString:[_HEX_PADDING objectAtIndex:0]];
-    sKEY = [ch _paddingString:sKEY withLength:32];
-
-    if (!argon2_verify_password((const unsigned char*)[sKEY UTF8String], (const unsigned char*)[h UTF8String])) {
-	ch = NULL;
-	return TRUE;
-    }else{
-	ch = NULL;
-	return FALSE;
-    }
+    if (h.length == 0) { return NO; }
+    const unsigned char *pwd = (s != nil) ? (const unsigned char *)[s UTF8String] : (const unsigned char *)"";
+    const unsigned char *hB  = (const unsigned char *)[h UTF8String];
+    if (pwd == NULL || hB == NULL) { return NO; }
+    return (argon2_verify_password(pwd, hB) == 0);
 }
 
-+(NSString*)hashPasswordWithBCRYPT:(NSString*)s setCost:(int)c setVersion:(NBSCrypto_BCRYPT_VERSION)v
++ (NSString *)hashPasswordWithBCRYPT:(NSString *)s setCost:(int)c setVersion:(NBSCrypto_BCRYPT_VERSION)v
 {
-    NSMutableString *r;
-    NBSCryptoHash *ch = [[self alloc] init];
+    if (!s) {return @"";}
+    if (c < 4 || c > 31) {return @"";}
 
-    NSString *sKEY=[s stringByAppendingString:[_HEX_PADDING objectAtIndex:0]];
-    sKEY = [ch _paddingString:sKEY withLength:72];
+    const char *passwordBytes = [s UTF8String];
+    if (!passwordBytes) { return @""; }
 
-    unsigned long oL = 60;
-    char out[oL];
+    unsigned long oL = 64;
+    char out[64] = {0};
 
-    bcrypt_hash_password((const unsigned char*)[sKEY UTF8String], (int)v, c, out, &oL);
-
-    r=[NSMutableString stringWithCapacity:oL];
-    for(int i=0;i<oL;i++){[r appendFormat:@"%c",out[i]];}
-
-    ch = NULL;
-
-    return r;
-}
-
-+ (BOOL)validatePasswordWithBCRYPT:(NSString*)s setHASH:(NSString*)h
-{
-    NBSCryptoHash *ch = [[self alloc] init];
-
-    NSString *sKEY=[s stringByAppendingString:[_HEX_PADDING objectAtIndex:0]];
-    sKEY = [ch _paddingString:sKEY withLength:72];
-
-
-    if (!bcrypt_verify_password((const unsigned char*)[sKEY UTF8String], (const unsigned char*)[h UTF8String])) {
-	ch = NULL;
-	return TRUE;
-    }else{
-	ch = NULL;
-	return FALSE;
-    }
-}
-
-+ (NSString*)hashPasswordWithSCRYPT:(NSString*)s setCost:(int)c setParallelismFactor:(int)p setBlockSize:(int)r setOutputLength:(unsigned long)outputLength
-{
-    NSString *result=@"$scrypt$";
-    result = [result stringByAppendingFormat:@"ln=%i,", c];
-    result = [result stringByAppendingFormat:@"r=%i,", r];
-    result = [result stringByAppendingFormat:@"p=%i$", p];
-
-    NBSCryptoHash *ch = [[self alloc] init];
-
-    NSString *sKEY=[s stringByAppendingString:[_HEX_PADDING objectAtIndex:0]];
-    sKEY = [ch _paddingString:sKEY withLength:32];
-
-    if (outputLength > 64) {
-	outputLength = 64;
+    int status = bcrypt_hash_password((const unsigned char *)passwordBytes, (int)v, c, out, &oL);
+    if (status != 0 || oL == 0) {
+	return @"";
     }
 
-    unsigned long oL = outputLength;
-    unsigned char out[oL];
+    size_t actualLength = strnlen(out, sizeof(out));
+    NSString *result = [[NSString alloc] initWithBytes:out length:actualLength encoding:NSUTF8StringEncoding];
 
-    unsigned char *salt = generateSaltOrPassword(16, 2);
-    result = [result stringByAppendingFormat:@"%@$", [ch _base64FromChar:(const unsigned char*)salt withLength:strlen((const char*)salt)]];
-
-    scrypt_hash_password((const unsigned char*)[sKEY UTF8String], (const unsigned char*)salt, 1<<c, 8, 1, out, oL);
-    result = [result stringByAppendingFormat:@"%@", [ch _base64FromChar:out withLength:oL]];
-    ch = NULL;
+    memset_s(out, sizeof(out), 0, sizeof(out));
 
     return result;
 }
 
-+ (BOOL)validatePasswordWithSCRYPT:(NSString*)s setHASH:(NSString*)h
++ (BOOL)validatePasswordWithBCRYPT:(NSString *)s setHASH:(NSString *)h
 {
-    NBSCryptoHash *ch = [[self alloc] init];
-
-    NSString *sKEY=[s stringByAppendingString:[_HEX_PADDING objectAtIndex:0]];
-    sKEY = [ch _paddingString:sKEY withLength:32];
-
-    if (!scrypt_verify_password((const unsigned char*)[sKEY UTF8String], (const unsigned char*)[h UTF8String])) {
-	ch = NULL;
-	return TRUE;
-    }else{
-	ch = NULL;
-	return FALSE;
-    }
+    if (h.length == 0) { return NO; }
+    const unsigned char *pwd = (s != nil) ? (const unsigned char *)[s UTF8String] : (const unsigned char *)"";
+    const unsigned char *hB  = (const unsigned char *)[h UTF8String];
+    if (pwd == NULL || hB == NULL) { return NO; }
+    return (bcrypt_verify_password(pwd, hB) == 0);
 }
 
++ (NSString *)hashPasswordWithSCRYPT:(NSString *)s setCost:(int)c setParallelismFactor:(int)p setBlockSize:(int)r setOutputLength:(unsigned long)outputLength
+{
+    if (!s) { return @""; }
+    if (c < 1 || c > 30) { return @""; }
+    if (r < 1 || p < 1) { return @""; }
+
+    if (outputLength > 64) { outputLength = 64; }
+    if (outputLength == 0) { outputLength = 32; }
+
+    NSMutableString *result = [NSMutableString stringWithFormat:@"$scrypt$ln=%i,r=%i,p=%i$", c, r, p];
+
+    NBSCryptoHash *ch = [[self alloc] init];
+
+    const char *passwordBytes = [s UTF8String];
+    if (!passwordBytes) { return @""; }
+
+    const size_t saltLength = 16;
+    unsigned char *salt = generateSaltOrPassword(saltLength, 2);
+    if (!salt) { return @""; }
+
+    NSString *saltBase64 = [ch _base64FromChar:(const unsigned char *)salt withLength:saltLength];
+    [result appendFormat:@"%@$", saltBase64];
+
+    unsigned char out[outputLength];
+    scrypt_hash_password((const unsigned char *)passwordBytes, (const unsigned char *)salt, (1 << c), r, p, out, outputLength);
+
+    free(salt);
+
+    NSString *hashBase64 = [ch _base64FromChar:out withLength:outputLength];
+    [result appendString:hashBase64];
+
+    return [result copy];
+}
+
++ (BOOL)validatePasswordWithSCRYPT:(NSString *)s setHASH:(NSString *)h
+{
+    if(h.length == 0) {return NO;}
+    const unsigned char *pwd = (s != nil) ? (const unsigned char *)[s UTF8String] : (const unsigned char *)"";
+    const unsigned char *hB = (const unsigned char *)[h UTF8String];
+    if(pwd == NULL || hB == NULL) {return NO;}
+    return (scrypt_verify_password(pwd, hB) == 0);
+}
 
 @end

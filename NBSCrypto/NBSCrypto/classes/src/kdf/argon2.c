@@ -49,14 +49,14 @@
 //Blake2b
 #define G(a, b, c, d)		\
 do {				\
-    a = fBlaMka(a, b);		\
-    d = rotr64(d ^ a, 32);	\
-    c = fBlaMka(c, d);		\
-    b = rotr64(b ^ c, 24);	\
-    a = fBlaMka(a, b);		\
-    d = rotr64(d ^ a, 16);	\
-    c = fBlaMka(c, d);		\
-    b = rotr64(b ^ c, 63);	\
+    a = _fBlaMka(a, b);		\
+    d = _rotr64(d ^ a, 32);	\
+    c = _fBlaMka(c, d);		\
+    b = _rotr64(b ^ c, 24);	\
+    a = _fBlaMka(a, b);		\
+    d = _rotr64(d ^ a, 16);	\
+    c = _fBlaMka(c, d);		\
+    b = _rotr64(b ^ c, 63);	\
 } while ((void)0, 0)
 
 //Blake2b
@@ -192,14 +192,14 @@ const char *argon2_type2string(argon2_type type, int uppercase) {
 
 #pragma mark - INLINE
 //Blake2b
-static inline uint64_t fBlaMka(uint64_t x, uint64_t y)
+static inline uint64_t _fBlaMka(uint64_t x, uint64_t y)
 {
     const uint64_t m = UINT64_C(0xFFFFFFFF);
     const uint64_t xy = (x & m) * (y & m);
     return x + y + 2 * xy;
 }
 
-static inline void store32(void *dst, uint32_t w)
+static inline void _store32(void *dst, uint32_t w)
 {
     uint8_t *p = (uint8_t *)dst;
     *p++ = (uint8_t)w;
@@ -211,7 +211,7 @@ static inline void store32(void *dst, uint32_t w)
     *p++ = (uint8_t)w;
 }
 
-static inline uint64_t load64(const void *src)
+static inline uint64_t _load64(const void *src)
 {
     const uint8_t *p = (const uint8_t *)src;
     uint64_t w = *p++;
@@ -225,7 +225,7 @@ static inline uint64_t load64(const void *src)
     return w;
 }
 
-static inline void store64(void *dst, uint64_t w)
+static inline void _store64(void *dst, uint64_t w)
 {
     uint8_t *p = (uint8_t *)dst;
     *p++ = (uint8_t)w;
@@ -245,12 +245,12 @@ static inline void store64(void *dst, uint64_t w)
     *p++ = (uint8_t)w;
 }
 
-static inline uint64_t rotr64(const uint64_t w, const unsigned c)
+static inline uint64_t _rotr64(const uint64_t w, const unsigned c)
 {
     return (w >> c) | (w << (64 - c));
 }
 
-static inline int argon2_thread_create(argon2_thread_handle_t *handle, argon2_thread_func_t func, void *args)
+static inline int _argon2_thread_create(argon2_thread_handle_t *handle, argon2_thread_func_t func, void *args)
 {
     if (NULL == handle || func == NULL) {
 	return -1;
@@ -258,27 +258,30 @@ static inline int argon2_thread_create(argon2_thread_handle_t *handle, argon2_th
     return pthread_create(handle, NULL, func, args);
 }
 
-static inline int argon2_thread_join(argon2_thread_handle_t handle)
+static inline int _argon2_thread_join(argon2_thread_handle_t handle)
 {
+    if (NULL == handle) {
+	return -1;
+    }
     return pthread_join(handle, NULL);
 }
 
-static inline void argon2_thread_exit(void)
+static inline void _argon2_thread_exit(void)
 {
     pthread_exit(NULL);
 }
 
-static inline void init_block_value(block *b, uint8_t in)
+static inline void _init_block_value(block *b, uint8_t in)
 {
     memset(b->v, in, sizeof(b->v));
 }
 
-static inline void copy_block(block *dst, const block *src)
+static inline void _copy_block(block *dst, const block *src)
 {
     memcpy(dst->v, src->v, sizeof(uint64_t) * ARGON2_QWORDS_IN_BLOCK);
 }
 
-static inline void xor_block(block *dst, const block *src)
+static inline void _xor_block(block *dst, const block *src)
 {
     int i;
     for (i = 0; i < ARGON2_QWORDS_IN_BLOCK; ++i) {
@@ -286,33 +289,33 @@ static inline void xor_block(block *dst, const block *src)
     }
 }
 
-static inline void load_block(block *dst, const void *input)
+static inline void _load_block(block *dst, const void *input)
 {
     unsigned i;
     for (i = 0; i < ARGON2_QWORDS_IN_BLOCK; ++i) {
-	dst->v[i] = load64((const uint8_t *)input + i * sizeof(dst->v[i]));
+	dst->v[i] = _load64((const uint8_t *)input + i * sizeof(dst->v[i]));
     }
 }
 
-static inline void store_block(void *output, const block *src)
+static inline void _store_block(void *output, const block *src)
 {
     unsigned i;
     for (i = 0; i < ARGON2_QWORDS_IN_BLOCK; ++i) {
-	store64((uint8_t *)output + i * sizeof(src->v[i]), src->v[i]);
+	_store64((uint8_t *)output + i * sizeof(src->v[i]), src->v[i]);
     }
 }
 
-static inline void fill_block(const block *prev_block, const block *ref_block, block *next_block, int with_xor)
+static inline void _fill_block(const block *prev_block, const block *ref_block, block *next_block, int with_xor)
 {
     block blockR, block_tmp;
     unsigned i;
 
-    copy_block(&blockR, ref_block);
-    xor_block(&blockR, prev_block);
-    copy_block(&block_tmp, &blockR);
+    _copy_block(&blockR, ref_block);
+    _xor_block(&blockR, prev_block);
+    _copy_block(&block_tmp, &blockR);
 
     if (with_xor) {
-	xor_block(&block_tmp, next_block);
+	_xor_block(&block_tmp, next_block);
     }
 
     for (i = 0; i < 8; ++i) {
@@ -335,11 +338,11 @@ static inline void fill_block(const block *prev_block, const block *ref_block, b
 			   blockR.v[2 * i + 113]);
     }
 
-    copy_block(next_block, &block_tmp);
-    xor_block(next_block, &blockR);
+    _copy_block(next_block, &block_tmp);
+    _xor_block(next_block, &blockR);
 }
 
-static inline uint32_t index_alpha(const argon2_instance_t *instance, const argon2_position_t *position, uint32_t pseudo_rand, int same_lane)
+static inline uint32_t _index_alpha(const argon2_instance_t *instance, const argon2_position_t *position, uint32_t pseudo_rand, int same_lane)
 {
     uint32_t reference_area_size;
     uint64_t relative_position;
@@ -377,14 +380,14 @@ static inline uint32_t index_alpha(const argon2_instance_t *instance, const argo
     return absolute_position;
 }
 
-static inline void next_addresses(block *address_block, block *input_block, const block *zero_block)
+static inline void _next_addresses(block *address_block, block *input_block, const block *zero_block)
 {
     input_block->v[6]++;
-    fill_block(zero_block, input_block, address_block, 0);
-    fill_block(zero_block, address_block, address_block, 0);
+    _fill_block(zero_block, input_block, address_block, 0);
+    _fill_block(zero_block, address_block, address_block, 0);
 }
 
-static inline void fill_segment(const argon2_instance_t *instance, argon2_position_t position)
+static inline void _fill_segment(const argon2_instance_t *instance, argon2_position_t position)
 {
     block *ref_block = NULL, *curr_block = NULL;
     block address_block, input_block, zero_block;
@@ -404,8 +407,8 @@ static inline void fill_segment(const argon2_instance_t *instance, argon2_positi
      (position.slice < ARGON2_SYNC_POINTS / 2));
 
     if (data_independent_addressing) {
-	init_block_value(&zero_block, 0);
-	init_block_value(&input_block, 0);
+	_init_block_value(&zero_block, 0);
+	_init_block_value(&input_block, 0);
 
 	input_block.v[0] = position.pass;
 	input_block.v[1] = position.lane;
@@ -421,7 +424,7 @@ static inline void fill_segment(const argon2_instance_t *instance, argon2_positi
 	starting_index = 2;
 
 	if (data_independent_addressing) {
-	    next_addresses(&address_block, &input_block, &zero_block);
+	    _next_addresses(&address_block, &input_block, &zero_block);
 	}
     }
 
@@ -443,7 +446,7 @@ static inline void fill_segment(const argon2_instance_t *instance, argon2_positi
 
 	if (data_independent_addressing) {
 	    if (i % ARGON2_ADDRESSES_IN_BLOCK == 0) {
-		next_addresses(&address_block, &input_block, &zero_block);
+		_next_addresses(&address_block, &input_block, &zero_block);
 	    }
 	    pseudo_rand = address_block.v[i % ARGON2_ADDRESSES_IN_BLOCK];
 	} else {
@@ -457,26 +460,26 @@ static inline void fill_segment(const argon2_instance_t *instance, argon2_positi
 	}
 
 	position.index = i;
-	ref_index = index_alpha(instance, &position, pseudo_rand & 0xFFFFFFFF, ref_lane == position.lane);
+	ref_index = _index_alpha(instance, &position, pseudo_rand & 0xFFFFFFFF, ref_lane == position.lane);
 
 	ref_block =
 	instance->memory + instance->lane_length * ref_lane + ref_index;
 	curr_block = instance->memory + curr_offset;
 	if (ARGON2_VERSION_10 == instance->version) {
-	    fill_block(instance->memory + prev_offset, ref_block, curr_block, 0);
+	    _fill_block(instance->memory + prev_offset, ref_block, curr_block, 0);
 	} else {
 	    if(0 == position.pass) {
-		fill_block(instance->memory + prev_offset, ref_block,
+		_fill_block(instance->memory + prev_offset, ref_block,
 			   curr_block, 0);
 	    } else {
-		fill_block(instance->memory + prev_offset, ref_block,
+		_fill_block(instance->memory + prev_offset, ref_block,
 			   curr_block, 1);
 	    }
 	}
     }
 }
 
-static inline int allocate_memory(const argon2_context *context, uint8_t **memory, size_t num, size_t size)
+static inline int _allocate_memory(const argon2_context *context, uint8_t **memory, size_t num, size_t size)
 {
     size_t memory_size = num*size;
     if (memory == NULL) {
@@ -500,7 +503,7 @@ static inline int allocate_memory(const argon2_context *context, uint8_t **memor
     return NBSCrypto_OK;
 }
 
-static inline void secure_wipe_memory(void *v, size_t n)
+static inline void _secure_wipe_memory(void *v, size_t n)
 {
     static void *(*const volatile memset_sec)(void *, int, size_t) = &memset;
     memset_sec(v, 0, n);
@@ -508,17 +511,17 @@ static inline void secure_wipe_memory(void *v, size_t n)
 
 int FLAG_clear_internal_memory = 1;
 
-static inline void clear_internal_memory(void *v, size_t n)
+static inline void _clear_internal_memory(void *v, size_t n)
 {
     if (FLAG_clear_internal_memory && v) {
-	secure_wipe_memory(v, n);
+	_secure_wipe_memory(v, n);
     }
 }
 
-static inline void free_memory(const argon2_context *context, uint8_t *memory, size_t num, size_t size)
+static inline void _free_memory(const argon2_context *context, uint8_t *memory, size_t num, size_t size)
 {
     size_t memory_size = num*size;
-    clear_internal_memory(memory, memory_size);
+    _clear_internal_memory(memory, memory_size);
     if (context->free_cbk) {
 	(context->free_cbk)(memory, memory_size);
     } else {
@@ -526,15 +529,15 @@ static inline void free_memory(const argon2_context *context, uint8_t *memory, s
     }
 }
 
-static inline void *fill_segment_thr(void *thread_data)
+static inline void* _fill_segment_thr(void *thread_data)
 {
     argon2_thread_data *my_data = thread_data;
-    fill_segment(my_data->instance_ptr, my_data->pos);
-    argon2_thread_exit();
+    _fill_segment(my_data->instance_ptr, my_data->pos);
+    _argon2_thread_exit();
     return 0;
 }
 
-static inline int fill_memory_blocks_st(argon2_instance_t *instance)
+static inline int _fill_memory_blocks_st(argon2_instance_t *instance)
 {
     uint32_t r, s, l;
 
@@ -542,14 +545,14 @@ static inline int fill_memory_blocks_st(argon2_instance_t *instance)
 	for (s = 0; s < ARGON2_SYNC_POINTS; ++s) {
 	    for (l = 0; l < instance->lanes; ++l) {
 		argon2_position_t position = {r, l, (uint8_t)s, 0};
-		fill_segment(instance, position);
+		_fill_segment(instance, position);
 	    }
 	}
     }
     return NBSCrypto_OK;
 }
 
-static inline int fill_memory_blocks_mt(argon2_instance_t *instance)
+static inline int _fill_memory_blocks_mt(argon2_instance_t *instance)
 {
     uint32_t r, s;
     argon2_thread_handle_t *thread = NULL;
@@ -576,7 +579,7 @@ static inline int fill_memory_blocks_mt(argon2_instance_t *instance)
 		argon2_position_t position;
 
 		if (l >= instance->threads) {
-		    if (argon2_thread_join(thread[l - instance->threads])) {
+		    if (_argon2_thread_join(thread[l - instance->threads])) {
 			rc = NBSCrypto_ERROR;
 			goto fail;
 		    }
@@ -590,9 +593,9 @@ static inline int fill_memory_blocks_mt(argon2_instance_t *instance)
 		instance;
 		memcpy(&(thr_data[l].pos), &position,
 		       sizeof(argon2_position_t));
-		if (argon2_thread_create(&thread[l], &fill_segment_thr,(void *)&thr_data[l])) {
+		if (_argon2_thread_create(&thread[l], &_fill_segment_thr,(void *)&thr_data[l])) {
 		    for (ll = 0; ll < l; ++ll)
-			argon2_thread_join(thread[ll]);
+			_argon2_thread_join(thread[ll]);
 		    rc = NBSCrypto_ERROR;
 		    goto fail;
 		}
@@ -600,7 +603,7 @@ static inline int fill_memory_blocks_mt(argon2_instance_t *instance)
 
 	    for (l = instance->lanes - instance->threads; l < instance->lanes;
 		 ++l) {
-		if (argon2_thread_join(thread[l])) {
+		if (_argon2_thread_join(thread[l])) {
 		    rc = NBSCrypto_ERROR;
 		    goto fail;
 		}
@@ -618,7 +621,7 @@ fail:
     return rc;
 }
 
-static inline int fill_memory_blocks(argon2_instance_t *instance)
+static inline int _fill_memory_blocks(argon2_instance_t *instance)
 {
     if (instance == NULL || instance->lanes == 0) {
 	return NBSCrypto_ERROR;
@@ -627,11 +630,11 @@ static inline int fill_memory_blocks(argon2_instance_t *instance)
     return fill_memory_blocks_st(instance);
 #else
     return instance->threads == 1 ?
-    fill_memory_blocks_st(instance) : fill_memory_blocks_mt(instance);
+    _fill_memory_blocks_st(instance) : _fill_memory_blocks_mt(instance);
 #endif
 }
 
-static inline int validate_inputs(const argon2_context *context)
+static inline int _validate_inputs(const argon2_context *context)
 {
     if (NULL == context) {
 	return NBSCrypto_ERROR;
@@ -775,36 +778,36 @@ static const unsigned int blake2b_sigma[12][16] = {
     {14, 10, 4, 8, 9, 15, 13, 6, 1, 12, 0, 2, 11, 7, 5, 3},
 };
 
-static inline void argon2_blake2b_set_lastnode(argon2_blake2b_state *S) {
+static inline void _argon2_blake2b_set_lastnode(argon2_blake2b_state *S) {
     S->f[1] = (uint64_t)-1;
 }
 
-static inline void argon2_blake2b_set_lastblock(argon2_blake2b_state *S) {
+static inline void _argon2_blake2b_set_lastblock(argon2_blake2b_state *S) {
     if (S->last_node) {
-	argon2_blake2b_set_lastnode(S);
+	_argon2_blake2b_set_lastnode(S);
     }
     S->f[0] = (uint64_t)-1;
 }
 
-static inline void argon2_blake2b_increment_counter(argon2_blake2b_state *S, uint64_t inc)
+static inline void _argon2_blake2b_increment_counter(argon2_blake2b_state *S, uint64_t inc)
 {
     S->t[0] += inc;
     S->t[1] += (S->t[0] < inc);
 }
 
-static inline void blake2b_invalidate_state(argon2_blake2b_state *S)
+static inline void _argon2_blake2b_invalidate_state(argon2_blake2b_state *S)
 {
-    clear_internal_memory(S, sizeof(*S));
-    argon2_blake2b_set_lastblock(S);
+    _clear_internal_memory(S, sizeof(*S));
+    _argon2_blake2b_set_lastblock(S);
 }
 
-static inline void argon2_blake2b_init0(argon2_blake2b_state *S)
+static inline void _argon2_blake2b_init0(argon2_blake2b_state *S)
 {
     memset(S, 0, sizeof(*S));
     memcpy(S->h, blake2b_IV, sizeof(S->h));
 }
 
-static inline int argon2_blake2b_init_param(argon2_blake2b_state *S, const argon2_blake2b_param *P)
+static inline int _argon2_blake2b_init_param(argon2_blake2b_state *S, const argon2_blake2b_param *P)
 {
     const unsigned char *p = (const unsigned char *)P;
     unsigned int i;
@@ -813,22 +816,22 @@ static inline int argon2_blake2b_init_param(argon2_blake2b_state *S, const argon
 	return -1;
     }
 
-    argon2_blake2b_init0(S);
+    _argon2_blake2b_init0(S);
     for (i = 0; i < 8; ++i) {
-	S->h[i] ^= load64(&p[i * sizeof(S->h[i])]);
+	S->h[i] ^= _load64(&p[i * sizeof(S->h[i])]);
     }
     S->outlen = P->digest_length;
     return 0;
 }
 
-static inline void argon2_blake2b_compress(argon2_blake2b_state *S, const uint8_t *block)
+static inline void _argon2_blake2b_compress(argon2_blake2b_state *S, const uint8_t *block)
 {
     uint64_t m[16];
     uint64_t v[16];
     unsigned int i, r;
 
     for (i = 0; i < 16; ++i) {
-	m[i] = load64(block + i * sizeof(m[i]));
+	m[i] = _load64(block + i * sizeof(m[i]));
     }
 
     for (i = 0; i < 8; ++i) {
@@ -847,13 +850,13 @@ static inline void argon2_blake2b_compress(argon2_blake2b_state *S, const uint8_
 #define iG(r, i, a, b, c, d)			\
 do {						\
     a = a + b + m[blake2b_sigma[r][2 * i + 0]];	\
-    d = rotr64(d ^ a, 32);			\
+    d = _rotr64(d ^ a, 32);			\
     c = c + d;					\
-    b = rotr64(b ^ c, 24);			\
+    b = _rotr64(b ^ c, 24);			\
     a = a + b + m[blake2b_sigma[r][2 * i + 1]];	\
-    d = rotr64(d ^ a, 16);			\
+    d = _rotr64(d ^ a, 16);			\
     c = c + d;					\
-    b = rotr64(b ^ c, 63);			\
+    b = _rotr64(b ^ c, 63);			\
 } while ((void)0, 0)
 
 #define ROUND(r)			\
@@ -880,7 +883,7 @@ do {					\
 #undef ROUND
 }
 
-static inline int argon2_blake2b_update(argon2_blake2b_state *S, const void *in, size_t inlen)
+static inline int _argon2_blake2b_update(argon2_blake2b_state *S, const void *in, size_t inlen)
 {
     const uint8_t *pin = (const uint8_t *)in;
 
@@ -899,14 +902,14 @@ static inline int argon2_blake2b_update(argon2_blake2b_state *S, const void *in,
 	size_t left = S->buflen;
 	size_t fill = BLAKE2B_BLOCKBYTES - left;
 	memcpy(&S->buf[left], pin, fill);
-	argon2_blake2b_increment_counter(S, BLAKE2B_BLOCKBYTES);
-	argon2_blake2b_compress(S, S->buf);
+	_argon2_blake2b_increment_counter(S, BLAKE2B_BLOCKBYTES);
+	_argon2_blake2b_compress(S, S->buf);
 	S->buflen = 0;
 	inlen -= fill;
 	pin += fill;
 	while (inlen > BLAKE2B_BLOCKBYTES) {
-	    argon2_blake2b_increment_counter(S, BLAKE2B_BLOCKBYTES);
-	    argon2_blake2b_compress(S, pin);
+	    _argon2_blake2b_increment_counter(S, BLAKE2B_BLOCKBYTES);
+	    _argon2_blake2b_compress(S, pin);
 	    inlen -= BLAKE2B_BLOCKBYTES;
 	    pin += BLAKE2B_BLOCKBYTES;
 	}
@@ -916,7 +919,7 @@ static inline int argon2_blake2b_update(argon2_blake2b_state *S, const void *in,
     return 0;
 }
 
-static inline int argon2_blake2b_init(argon2_blake2b_state *S, size_t outlen)
+static inline int _argon2_blake2b_init(argon2_blake2b_state *S, size_t outlen)
 {
     argon2_blake2b_param P;
 
@@ -925,7 +928,7 @@ static inline int argon2_blake2b_init(argon2_blake2b_state *S, size_t outlen)
     }
 
     if ((outlen == 0) || (outlen > BLAKE2B_OUTBYTES)) {
-	blake2b_invalidate_state(S);
+	_argon2_blake2b_invalidate_state(S);
 	return -1;
     }
 
@@ -941,10 +944,10 @@ static inline int argon2_blake2b_init(argon2_blake2b_state *S, size_t outlen)
     memset(P.salt, 0, sizeof(P.salt));
     memset(P.personal, 0, sizeof(P.personal));
 
-    return argon2_blake2b_init_param(S, &P);
+    return _argon2_blake2b_init_param(S, &P);
 }
 
-static inline int argon2_blake2b_init_key(argon2_blake2b_state *S, size_t outlen, const void *key, size_t keylen)
+static inline int _argon2_blake2b_init_key(argon2_blake2b_state *S, size_t outlen, const void *key, size_t keylen)
 {
     argon2_blake2b_param P;
 
@@ -953,12 +956,12 @@ static inline int argon2_blake2b_init_key(argon2_blake2b_state *S, size_t outlen
     }
 
     if ((outlen == 0) || (outlen > BLAKE2B_OUTBYTES)) {
-	blake2b_invalidate_state(S);
+	_argon2_blake2b_invalidate_state(S);
 	return -1;
     }
 
     if ((key == 0) || (keylen == 0) || (keylen > BLAKE2B_KEYBYTES)) {
-	blake2b_invalidate_state(S);
+	_argon2_blake2b_invalidate_state(S);
 	return -1;
     }
 
@@ -974,8 +977,8 @@ static inline int argon2_blake2b_init_key(argon2_blake2b_state *S, size_t outlen
     memset(P.salt, 0, sizeof(P.salt));
     memset(P.personal, 0, sizeof(P.personal));
 
-    if (argon2_blake2b_init_param(S, &P) < 0) {
-	blake2b_invalidate_state(S);
+    if (_argon2_blake2b_init_param(S, &P) < 0) {
+	_argon2_blake2b_invalidate_state(S);
 	return -1;
     }
 
@@ -983,13 +986,13 @@ static inline int argon2_blake2b_init_key(argon2_blake2b_state *S, size_t outlen
 	uint8_t block[BLAKE2B_BLOCKBYTES];
 	memset(block, 0, BLAKE2B_BLOCKBYTES);
 	memcpy(block, key, keylen);
-	argon2_blake2b_update(S, block, BLAKE2B_BLOCKBYTES);
-	clear_internal_memory(block, BLAKE2B_BLOCKBYTES);
+	_argon2_blake2b_update(S, block, BLAKE2B_BLOCKBYTES);
+	_clear_internal_memory(block, BLAKE2B_BLOCKBYTES);
     }
     return 0;
 }
 
-static inline int argon2_blake2b_final(argon2_blake2b_state *S, void *out, size_t outlen)
+static inline int _argon2_blake2b_final(argon2_blake2b_state *S, void *out, size_t outlen)
 {
     uint8_t buffer[BLAKE2B_OUTBYTES] = {0};
     unsigned int i;
@@ -1002,23 +1005,23 @@ static inline int argon2_blake2b_final(argon2_blake2b_state *S, void *out, size_
 	return -1;
     }
 
-    argon2_blake2b_increment_counter(S, S->buflen);
-    argon2_blake2b_set_lastblock(S);
+    _argon2_blake2b_increment_counter(S, S->buflen);
+    _argon2_blake2b_set_lastblock(S);
     memset(&S->buf[S->buflen], 0, BLAKE2B_BLOCKBYTES - S->buflen);
-    argon2_blake2b_compress(S, S->buf);
+    _argon2_blake2b_compress(S, S->buf);
 
     for (i = 0; i < 8; ++i) {
-	store64(buffer + sizeof(S->h[i]) * i, S->h[i]);
+	_store64(buffer + sizeof(S->h[i]) * i, S->h[i]);
     }
 
     memcpy(out, buffer, S->outlen);
-    clear_internal_memory(buffer, sizeof(buffer));
-    clear_internal_memory(S->buf, sizeof(S->buf));
-    clear_internal_memory(S->h, sizeof(S->h));
+    _clear_internal_memory(buffer, sizeof(buffer));
+    _clear_internal_memory(S->buf, sizeof(S->buf));
+    _clear_internal_memory(S->h, sizeof(S->h));
     return 0;
 }
 
-static inline int argon2_blake2b(void *out, size_t outlen, const void *in, size_t inlen, const void *key, size_t keylen)
+static inline int _argon2_blake2b(void *out, size_t outlen, const void *in, size_t inlen, const void *key, size_t keylen)
 {
     argon2_blake2b_state S;
     int ret = -1;
@@ -1037,26 +1040,26 @@ static inline int argon2_blake2b(void *out, size_t outlen, const void *in, size_
     }
 
     if (keylen > 0) {
-	if (argon2_blake2b_init_key(&S, outlen, key, keylen) < 0) {
+	if (_argon2_blake2b_init_key(&S, outlen, key, keylen) < 0) {
 	    goto fail;
 	}
     } else {
-	if (argon2_blake2b_init(&S, outlen) < 0) {
+	if (_argon2_blake2b_init(&S, outlen) < 0) {
 	    goto fail;
 	}
     }
 
-    if (argon2_blake2b_update(&S, in, inlen) < 0) {
+    if (_argon2_blake2b_update(&S, in, inlen) < 0) {
 	goto fail;
     }
-    ret = argon2_blake2b_final(&S, out, outlen);
+    ret = _argon2_blake2b_final(&S, out, outlen);
 
 fail:
-    clear_internal_memory(&S, sizeof(S));
+    _clear_internal_memory(&S, sizeof(S));
     return ret;
 }
 
-static inline int argon2_blake2b_long(void *pout, size_t outlen, const void *in, size_t inlen) {
+static inline int _argon2_blake2b_long(void *pout, size_t outlen, const void *in, size_t inlen) {
     uint8_t *out = (uint8_t *)pout;
     argon2_blake2b_state blake_state;
     uint8_t outlen_bytes[sizeof(uint32_t)] = {0};
@@ -1066,7 +1069,7 @@ static inline int argon2_blake2b_long(void *pout, size_t outlen, const void *in,
 	goto fail;
     }
 
-    store32(outlen_bytes, (uint32_t)outlen);
+    _store32(outlen_bytes, (uint32_t)outlen);
 
 #define TRY(statement)	\
 do {			\
@@ -1077,59 +1080,59 @@ goto fail;	\
 } while ((void)0, 0)
 
     if (outlen <= BLAKE2B_OUTBYTES) {
-	TRY(argon2_blake2b_init(&blake_state, outlen));
-	TRY(argon2_blake2b_update(&blake_state, outlen_bytes, sizeof(outlen_bytes)));
-	TRY(argon2_blake2b_update(&blake_state, in, inlen));
-	TRY(argon2_blake2b_final(&blake_state, out, outlen));
+	TRY(_argon2_blake2b_init(&blake_state, outlen));
+	TRY(_argon2_blake2b_update(&blake_state, outlen_bytes, sizeof(outlen_bytes)));
+	TRY(_argon2_blake2b_update(&blake_state, in, inlen));
+	TRY(_argon2_blake2b_final(&blake_state, out, outlen));
     } else {
 	uint32_t toproduce;
 	uint8_t out_buffer[BLAKE2B_OUTBYTES];
 	uint8_t in_buffer[BLAKE2B_OUTBYTES];
-	TRY(argon2_blake2b_init(&blake_state, BLAKE2B_OUTBYTES));
-	TRY(argon2_blake2b_update(&blake_state, outlen_bytes, sizeof(outlen_bytes)));
-	TRY(argon2_blake2b_update(&blake_state, in, inlen));
-	TRY(argon2_blake2b_final(&blake_state, out_buffer, BLAKE2B_OUTBYTES));
+	TRY(_argon2_blake2b_init(&blake_state, BLAKE2B_OUTBYTES));
+	TRY(_argon2_blake2b_update(&blake_state, outlen_bytes, sizeof(outlen_bytes)));
+	TRY(_argon2_blake2b_update(&blake_state, in, inlen));
+	TRY(_argon2_blake2b_final(&blake_state, out_buffer, BLAKE2B_OUTBYTES));
 	memcpy(out, out_buffer, BLAKE2B_OUTBYTES / 2);
 	out += BLAKE2B_OUTBYTES / 2;
 	toproduce = (uint32_t)outlen - BLAKE2B_OUTBYTES / 2;
 
 	while (toproduce > BLAKE2B_OUTBYTES) {
 	    memcpy(in_buffer, out_buffer, BLAKE2B_OUTBYTES);
-	    TRY(argon2_blake2b(out_buffer, BLAKE2B_OUTBYTES, in_buffer, BLAKE2B_OUTBYTES, NULL, 0));
+	    TRY(_argon2_blake2b(out_buffer, BLAKE2B_OUTBYTES, in_buffer, BLAKE2B_OUTBYTES, NULL, 0));
 	    memcpy(out, out_buffer, BLAKE2B_OUTBYTES / 2);
 	    out += BLAKE2B_OUTBYTES / 2;
 	    toproduce -= BLAKE2B_OUTBYTES / 2;
 	}
 
 	memcpy(in_buffer, out_buffer, BLAKE2B_OUTBYTES);
-	TRY(argon2_blake2b(out_buffer, toproduce, in_buffer, BLAKE2B_OUTBYTES, NULL, 0));
+	TRY(_argon2_blake2b(out_buffer, toproduce, in_buffer, BLAKE2B_OUTBYTES, NULL, 0));
 	memcpy(out, out_buffer, toproduce);
     }
 fail:
-    clear_internal_memory(&blake_state, sizeof(blake_state));
+    _clear_internal_memory(&blake_state, sizeof(blake_state));
     return ret;
 #undef TRY
 }
 
-static inline void fill_first_blocks(uint8_t *blockhash, const argon2_instance_t *instance)
+static inline void _fill_first_blocks(uint8_t *blockhash, const argon2_instance_t *instance)
 {
     uint32_t l;
     uint8_t blockhash_bytes[ARGON2_BLOCK_SIZE];
 
     for (l = 0; l < instance->lanes; ++l) {
-	store32(blockhash + ARGON2_PREHASH_DIGEST_LENGTH, 0);
-	store32(blockhash + ARGON2_PREHASH_DIGEST_LENGTH + 4, l);
-	argon2_blake2b_long(blockhash_bytes, ARGON2_BLOCK_SIZE, blockhash, ARGON2_PREHASH_SEED_LENGTH);
-	load_block(&instance->memory[l * instance->lane_length + 0], blockhash_bytes);
+	_store32(blockhash + ARGON2_PREHASH_DIGEST_LENGTH, 0);
+	_store32(blockhash + ARGON2_PREHASH_DIGEST_LENGTH + 4, l);
+	_argon2_blake2b_long(blockhash_bytes, ARGON2_BLOCK_SIZE, blockhash, ARGON2_PREHASH_SEED_LENGTH);
+	_load_block(&instance->memory[l * instance->lane_length + 0], blockhash_bytes);
 
-	store32(blockhash + ARGON2_PREHASH_DIGEST_LENGTH, 1);
-	argon2_blake2b_long(blockhash_bytes, ARGON2_BLOCK_SIZE, blockhash, ARGON2_PREHASH_SEED_LENGTH);
-	load_block(&instance->memory[l * instance->lane_length + 1], blockhash_bytes);
+	_store32(blockhash + ARGON2_PREHASH_DIGEST_LENGTH, 1);
+	_argon2_blake2b_long(blockhash_bytes, ARGON2_BLOCK_SIZE, blockhash, ARGON2_PREHASH_SEED_LENGTH);
+	_load_block(&instance->memory[l * instance->lane_length + 1], blockhash_bytes);
     }
-    clear_internal_memory(blockhash_bytes, ARGON2_BLOCK_SIZE);
+    _clear_internal_memory(blockhash_bytes, ARGON2_BLOCK_SIZE);
 }
 
-static inline void initial_hash(uint8_t *blockhash, argon2_context *context, argon2_type type)
+static inline void _initial_hash(uint8_t *blockhash, argon2_context *context, argon2_type type)
 {
     argon2_blake2b_state BlakeHash;
     uint8_t value[sizeof(uint32_t)];
@@ -1138,68 +1141,68 @@ static inline void initial_hash(uint8_t *blockhash, argon2_context *context, arg
 	return;
     }
 
-    argon2_blake2b_init(&BlakeHash, ARGON2_PREHASH_DIGEST_LENGTH);
+    _argon2_blake2b_init(&BlakeHash, ARGON2_PREHASH_DIGEST_LENGTH);
 
-    store32(&value, context->lanes);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, context->lanes);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
-    store32(&value, context->outlen);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, context->outlen);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
-    store32(&value, context->m_cost);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, context->m_cost);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
-    store32(&value, context->t_cost);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, context->t_cost);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
-    store32(&value, context->version);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, context->version);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
-    store32(&value, (uint32_t)type);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, (uint32_t)type);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
-    store32(&value, context->pwdlen);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, context->pwdlen);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
     if (context->pwd != NULL) {
-	argon2_blake2b_update(&BlakeHash, (const uint8_t *)context->pwd, context->pwdlen);
+	_argon2_blake2b_update(&BlakeHash, (const uint8_t *)context->pwd, context->pwdlen);
 
 	if (context->flags & ARGON2_FLAG_CLEAR_PASSWORD) {
-	    secure_wipe_memory(context->pwd, context->pwdlen);
+	    _secure_wipe_memory(context->pwd, context->pwdlen);
 	    context->pwdlen = 0;
 	}
     }
 
-    store32(&value, context->saltlen);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, context->saltlen);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
     if (context->salt != NULL) {
-	argon2_blake2b_update(&BlakeHash, (const uint8_t *)context->salt, context->saltlen);
+	_argon2_blake2b_update(&BlakeHash, (const uint8_t *)context->salt, context->saltlen);
     }
 
-    store32(&value, context->secretlen);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, context->secretlen);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
     if (context->secret != NULL) {
-	argon2_blake2b_update(&BlakeHash, (const uint8_t *)context->secret, context->secretlen);
+	_argon2_blake2b_update(&BlakeHash, (const uint8_t *)context->secret, context->secretlen);
 
 	if (context->flags & ARGON2_FLAG_CLEAR_SECRET) {
-	    secure_wipe_memory(context->secret, context->secretlen);
+	    _secure_wipe_memory(context->secret, context->secretlen);
 	    context->secretlen = 0;
 	}
     }
 
-    store32(&value, context->adlen);
-    argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
+    _store32(&value, context->adlen);
+    _argon2_blake2b_update(&BlakeHash, (const uint8_t *)&value, sizeof(value));
 
     if (context->ad != NULL) {
-	argon2_blake2b_update(&BlakeHash, (const uint8_t *)context->ad, context->adlen);
+	_argon2_blake2b_update(&BlakeHash, (const uint8_t *)context->ad, context->adlen);
     }
 
-    argon2_blake2b_final(&BlakeHash, blockhash, ARGON2_PREHASH_DIGEST_LENGTH);
+    _argon2_blake2b_final(&BlakeHash, blockhash, ARGON2_PREHASH_DIGEST_LENGTH);
 }
 
-static inline int initialize(argon2_instance_t *instance, argon2_context *context)
+static inline int _initialize(argon2_instance_t *instance, argon2_context *context)
 {
     uint8_t blockhash[ARGON2_PREHASH_SEED_LENGTH];
     int result = NBSCrypto_OK;
@@ -1209,45 +1212,45 @@ static inline int initialize(argon2_instance_t *instance, argon2_context *contex
     }
     instance->context_ptr = context;
 
-    result = allocate_memory(context, (uint8_t **)&(instance->memory), instance->memory_blocks, sizeof(block));
+    result = _allocate_memory(context, (uint8_t **)&(instance->memory), instance->memory_blocks, sizeof(block));
     if (result != NBSCrypto_OK) {
 	return result;
     }
 
-    initial_hash(blockhash, context, instance->type);
-    clear_internal_memory(blockhash + ARGON2_PREHASH_DIGEST_LENGTH, ARGON2_PREHASH_SEED_LENGTH - ARGON2_PREHASH_DIGEST_LENGTH);
-    fill_first_blocks(blockhash, instance);
-    clear_internal_memory(blockhash, ARGON2_PREHASH_SEED_LENGTH);
+    _initial_hash(blockhash, context, instance->type);
+    _clear_internal_memory(blockhash + ARGON2_PREHASH_DIGEST_LENGTH, ARGON2_PREHASH_SEED_LENGTH - ARGON2_PREHASH_DIGEST_LENGTH);
+    _fill_first_blocks(blockhash, instance);
+    _clear_internal_memory(blockhash, ARGON2_PREHASH_SEED_LENGTH);
 
     return NBSCrypto_OK;
 }
 
-static inline void finalize(const argon2_context *context, argon2_instance_t *instance)
+static inline void _finalize(const argon2_context *context, argon2_instance_t *instance)
 {
     if (context != NULL && instance != NULL) {
 	block blockhash;
 	uint32_t l;
 
-	copy_block(&blockhash, instance->memory + instance->lane_length - 1);
+	_copy_block(&blockhash, instance->memory + instance->lane_length - 1);
 
 	for (l = 1; l < instance->lanes; ++l) {
 	    uint32_t last_block_in_lane =
 	    l * instance->lane_length + (instance->lane_length - 1);
-	    xor_block(&blockhash, instance->memory + last_block_in_lane);
+	    _xor_block(&blockhash, instance->memory + last_block_in_lane);
 	}
 
 	{
 	    uint8_t blockhash_bytes[ARGON2_BLOCK_SIZE];
-	    store_block(blockhash_bytes, &blockhash);
-	    argon2_blake2b_long(context->out, context->outlen, blockhash_bytes, ARGON2_BLOCK_SIZE);
-	    clear_internal_memory(blockhash.v, ARGON2_BLOCK_SIZE);
-	    clear_internal_memory(blockhash_bytes, ARGON2_BLOCK_SIZE);
+	    _store_block(blockhash_bytes, &blockhash);
+	    _argon2_blake2b_long(context->out, context->outlen, blockhash_bytes, ARGON2_BLOCK_SIZE);
+	    _clear_internal_memory(blockhash.v, ARGON2_BLOCK_SIZE);
+	    _clear_internal_memory(blockhash_bytes, ARGON2_BLOCK_SIZE);
 	}
-	free_memory(context, (uint8_t *)instance->memory, instance->memory_blocks, sizeof(block));
+	_free_memory(context, (uint8_t *)instance->memory, instance->memory_blocks, sizeof(block));
     }
 }
 
-static inline int b64_byte_to_char(unsigned x)
+static inline int _b64_byte_to_char(unsigned x)
 {
     return (LT(x, 26) & (x + 'A')) |
     (GE(x, 26) & LT(x, 52) & (x + ('a' - 26))) |
@@ -1255,7 +1258,7 @@ static inline int b64_byte_to_char(unsigned x)
     (EQ(x, 63) & '/');
 }
 
-static inline unsigned b64_char_to_byte(int c)
+static inline unsigned _b64_char_to_byte(int c)
 {
     unsigned x;
 
@@ -1266,7 +1269,7 @@ static inline unsigned b64_char_to_byte(int c)
     return x | (EQ(x, 0) & (EQ(c, 'A') ^ 0xFF));
 }
 
-static inline const char *from_base64(void *dst, size_t *dst_len, const char *src)
+static inline const char* _from_base64(void *dst, size_t *dst_len, const char *src)
 {
     size_t len;
     unsigned char *buf;
@@ -1279,7 +1282,7 @@ static inline const char *from_base64(void *dst, size_t *dst_len, const char *sr
     for (;;) {
 	unsigned d;
 
-	d = b64_char_to_byte(*src);
+	d = _b64_char_to_byte(*src);
 	if (d == 0xFF) {
 	    break;
 	}
@@ -1302,7 +1305,7 @@ static inline const char *from_base64(void *dst, size_t *dst_len, const char *sr
     return src;
 }
 
-static inline size_t to_base64(char *dst, size_t dst_len, const void *src, size_t src_len)
+static inline size_t _to_base64(char *dst, size_t dst_len, const void *src, size_t src_len)
 {
     size_t olen;
     const unsigned char *buf;
@@ -1327,17 +1330,17 @@ static inline size_t to_base64(char *dst, size_t dst_len, const void *src, size_
 	acc_len += 8;
 	while (acc_len >= 6) {
 	    acc_len -= 6;
-	    *dst++ = (char)b64_byte_to_char((acc >> acc_len) & 0x3F);
+	    *dst++ = (char)_b64_byte_to_char((acc >> acc_len) & 0x3F);
 	}
     }
     if (acc_len > 0) {
-	*dst++ = (char)b64_byte_to_char((acc << (6 - acc_len)) & 0x3F);
+	*dst++ = (char)_b64_byte_to_char((acc << (6 - acc_len)) & 0x3F);
     }
     *dst++ = 0;
     return olen;
 }
 
-static inline const char *decode_decimal(const char *str, unsigned long *v)
+static inline const char* _decode_decimal(const char *str, unsigned long *v)
 {
     const char *orig;
     unsigned long acc;
@@ -1367,7 +1370,7 @@ static inline const char *decode_decimal(const char *str, unsigned long *v)
     return str;
 }
 
-static inline int decode_string(argon2_context *ctx, const char *str, argon2_type type)
+static inline int _decode_string(argon2_context *ctx, const char *str, argon2_type type)
 {
 #define CC(prefix)				\
 do {						\
@@ -1400,7 +1403,7 @@ do {					\
 #define DECIMAL_U32(x)				\
 do {						\
     unsigned long dec_x;			\
-    str = decode_decimal(str, &dec_x);		\
+    str = _decode_decimal(str, &dec_x);		\
     if (str == NULL || dec_x > UINT32_MAX) {	\
 	return NBSCrypto_ERROR;			\
     }						\
@@ -1410,7 +1413,7 @@ do {						\
 #define BIN(buf, max_len, len)			\
 do {						\
     size_t bin_len = (max_len);			\
-    str = from_base64(buf, &bin_len, str);	\
+    str = _from_base64(buf, &bin_len, str);	\
     if (str == NULL || bin_len > UINT32_MAX) {	\
 	return NBSCrypto_ERROR;			\
     }						\
@@ -1454,7 +1457,7 @@ do {						\
     ctx->free_cbk = NULL;
     ctx->flags = ARGON2_DEFAULT_FLAGS;
 
-    validation_result = validate_inputs(ctx);
+    validation_result = _validate_inputs(ctx);
     if (validation_result != NBSCrypto_OK) {
 	return validation_result;
     }
@@ -1470,7 +1473,7 @@ do {						\
 #undef BIN
 }
 
-static inline int encode_string(char *dst, size_t dst_len, argon2_context *ctx, argon2_type type)
+static inline int _encode_string(char *dst, size_t dst_len, argon2_context *ctx, argon2_type type)
 {
 #define SS(str)				\
 do {					\
@@ -1492,7 +1495,7 @@ do {						\
 
 #define SB(buf, len)					\
 do {							\
-    size_t sb_len = to_base64(dst, dst_len, buf, len);	\
+    size_t sb_len = _to_base64(dst, dst_len, buf, len);	\
     if (sb_len == (size_t)-1) {				\
 	return NBSCrypto_ERROR;				\
     }							\
@@ -1501,7 +1504,7 @@ do {							\
 } while ((void)0, 0)
 
     const char* type_string = argon2_type2string(type, 0);
-    int validation_result = validate_inputs(ctx);
+    int validation_result = _validate_inputs(ctx);
 
     if (!type_string) {
 	return NBSCrypto_ERROR;
@@ -1537,9 +1540,9 @@ do {							\
 #undef SB
 }
 
-static inline int argon2_ctx(argon2_context *context, argon2_type type)
+static inline int _argon2_ctx(argon2_context *context, argon2_type type)
 {
-    int result = validate_inputs(context);
+    int result = _validate_inputs(context);
     uint32_t memory_blocks, segment_length;
     argon2_instance_t instance;
 
@@ -1574,24 +1577,24 @@ static inline int argon2_ctx(argon2_context *context, argon2_type type)
 	instance.threads = instance.lanes;
     }
 
-    result = initialize(&instance, context);
+    result = _initialize(&instance, context);
 
     if (NBSCrypto_OK != result) {
 	return result;
     }
 
-    result = fill_memory_blocks(&instance);
+    result = _fill_memory_blocks(&instance);
 
     if (NBSCrypto_OK != result) {
 	return result;
     }
 
-    finalize(context, &instance);
+    _finalize(context, &instance);
 
     return NBSCrypto_OK;
 }
 
-static inline int argon2_compare(const uint8_t *b1, const uint8_t *b2, size_t len)
+static inline int _argon2_compare(const uint8_t *b1, const uint8_t *b2, size_t len)
 {
     size_t i;
     uint8_t d = 0U;
@@ -1602,20 +1605,20 @@ static inline int argon2_compare(const uint8_t *b1, const uint8_t *b2, size_t le
     return (int)((1 & ((d - 1) >> 8)) - 1);
 }
 
-static inline int argon2_verify_ctx(argon2_context *context, const char *hash, argon2_type type) {
-    int ret = argon2_ctx(context, type);
+static inline int _argon2_verify_ctx(argon2_context *context, const char *hash, argon2_type type) {
+    int ret = _argon2_ctx(context, type);
     if (ret != NBSCrypto_OK) {
 	return ret;
     }
 
-    if (argon2_compare((uint8_t *)hash, context->out, context->outlen)) {
+    if (_argon2_compare((uint8_t *)hash, context->out, context->outlen)) {
 	return NBSCrypto_ERROR;
     }
 
     return NBSCrypto_OK;
 }
 
-static inline int argon2_verify(const char *encoded, const void *pwd, const size_t pwdlen, argon2_type type)
+static inline int _argon2_verify(const char *encoded, const void *pwd, const size_t pwdlen, argon2_type type)
 {
     argon2_context ctx;
     uint8_t *desired_result = NULL;
@@ -1653,7 +1656,7 @@ static inline int argon2_verify(const char *encoded, const void *pwd, const size
     ctx.pwd = (uint8_t *)pwd;
     ctx.pwdlen = (uint32_t)pwdlen;
 
-    ret = decode_string(&ctx, encoded, type);
+    ret = _decode_string(&ctx, encoded, type);
     if (ret != NBSCrypto_OK) {
 	goto fail;
     }
@@ -1665,7 +1668,7 @@ static inline int argon2_verify(const char *encoded, const void *pwd, const size
 	goto fail;
     }
 
-    ret = argon2_verify_ctx(&ctx, (char *)desired_result, type);
+    ret = _argon2_verify_ctx(&ctx, (char *)desired_result, type);
     if (ret != NBSCrypto_OK) {
 	goto fail;
     }
@@ -1678,7 +1681,7 @@ fail:
     return ret;
 }
 
-static inline size_t b64len(uint32_t len)
+static inline size_t _b64len(uint32_t len)
 {
     size_t olen = ((size_t)len / 3) << 2;
 
@@ -1693,7 +1696,7 @@ static inline size_t b64len(uint32_t len)
     return olen;
 }
 
-static inline size_t numlen(uint32_t num)
+static inline size_t _numlen(uint32_t num)
 {
     size_t len = 1;
     while (num >= 10) {
@@ -1754,10 +1757,10 @@ int argon2_hash_password(const uint32_t t_cost, const uint32_t m_cost, const uin
     context.flags = ARGON2_DEFAULT_FLAGS;
     context.version = version;
 
-    result = argon2_ctx(&context, type);
+    result = _argon2_ctx(&context, type);
 
     if (result != NBSCrypto_OK) {
-	clear_internal_memory(out, hashlen);
+	_clear_internal_memory(out, hashlen);
 	free(out);
 	return result;
     }
@@ -1767,14 +1770,14 @@ int argon2_hash_password(const uint32_t t_cost, const uint32_t m_cost, const uin
     }
 
     if (encoded && encodedlen) {
-	if (encode_string(encoded, encodedlen, &context, type) != NBSCrypto_OK) {
-	    clear_internal_memory(out, hashlen);
-	    clear_internal_memory(encoded, encodedlen);
+	if (_encode_string(encoded, encodedlen, &context, type) != NBSCrypto_OK) {
+	    _clear_internal_memory(out, hashlen);
+	    _clear_internal_memory(encoded, encodedlen);
 	    free(out);
 	    return NBSCrypto_ERROR;
 	}
     }
-    clear_internal_memory(out, hashlen);
+    _clear_internal_memory(out, hashlen);
     free(out);
 
     return NBSCrypto_OK;
@@ -1792,17 +1795,19 @@ int argon2_verify_password(const unsigned char *key, const unsigned char *hash)
     }
 
     dc1 = splitStr(hash, '$', &dt1);
-    if (strcmp("argon2d", dt1[1]) == 0) {
-	type = Argon2_d;
-    }
-    if (strcmp("argon2i", dt1[1]) == 0) {
-	type = Argon2_i;
-    }
-    if (strcmp("argon2id", dt1[1]) == 0) {
-	type = Argon2_id;
+    if(dc1){
+	if (strcmp("argon2d", dt1[1]) == 0) {
+	    type = Argon2_d;
+	}
+	if (strcmp("argon2i", dt1[1]) == 0) {
+	    type = Argon2_i;
+	}
+	if (strcmp("argon2id", dt1[1]) == 0) {
+	    type = Argon2_id;
+	}
     }
 
-    result = argon2_verify((const char*)hash, key, strlen((const char*)key), type);
+    result = _argon2_verify((const char*)hash, key, strlen((const char*)key), type);
     if (result != NBSCrypto_OK){
 	return NBSCrypto_ERROR;
     }
@@ -1813,6 +1818,6 @@ int argon2_verify_password(const unsigned char *key, const unsigned char *hash)
 size_t argon2_encodedlen(uint32_t t_cost, uint32_t m_cost, uint32_t parallelism, uint32_t saltlen, uint32_t hashlen, argon2_type type)
 {
     return strlen("$$v=$m=,t=,p=$$") + strlen(argon2_type2string(type, 0)) +
-    numlen(t_cost) + numlen(m_cost) + numlen(parallelism) +
-    b64len(saltlen) + b64len(hashlen) + numlen(ARGON2_VERSION_NUMBER) + 1;
+    _numlen(t_cost) + _numlen(m_cost) + _numlen(parallelism) +
+    _b64len(saltlen) + _b64len(hashlen) + _numlen(ARGON2_VERSION_NUMBER) + 1;
 }
