@@ -38,6 +38,10 @@
 #pragma mark - INLINE
 static inline void _salsa20_block(const unsigned char *input, unsigned char *output, int nr)
 {
+    if (!input || !output || nr <= 0 || (nr & 1) != 0) {
+	return;
+    }
+
     int i;
     unsigned int x[16];
 
@@ -62,8 +66,12 @@ static inline void _salsa20_block(const unsigned char *input, unsigned char *out
     }
 }
 
-static inline void _scrypt_xor(unsigned char * restrict x, const unsigned char * restrict a, const unsigned char * restrict b, size_t n)
+static inline void _scrypt_xor(unsigned char *x, const unsigned char *a, const unsigned char *b, size_t n)
 {
+    if (!x || !a || !b || n == 0) {
+	return;
+    }
+
     size_t i = 0;
 
     for (; i + sizeof(uint64_t) <= n; i += sizeof(uint64_t)) {
@@ -79,8 +87,12 @@ static inline void _scrypt_xor(unsigned char * restrict x, const unsigned char *
     }
 }
 
-static inline void _scrypt_mix(int r, unsigned char * restrict b, unsigned char * restrict y)
+static inline void _scrypt_mix(int r, unsigned char *b, unsigned char *y)
 {
+    if (r <= 0 || !b || !y) {
+	return;
+    }
+
     uint64_t x[8];
     const size_t half = (size_t)r * 64;
     const unsigned char *src = b;
@@ -90,20 +102,14 @@ static inline void _scrypt_mix(int r, unsigned char * restrict b, unsigned char 
     memcpy(x, b + (2 * (size_t)r - 1) * 64, 64);
 
     for (int i = 0; i < r; i++) {
-	const uint64_t *b_even = (const uint64_t *)src;
-	for (int j = 0; j < 8; j++) {
-	    x[j] ^= b_even[j];
-	}
+	_scrypt_xor((unsigned char *)x, (unsigned char *)x, src, 64);
 	_salsa20_block((unsigned char *)x, (unsigned char *)x, 8);
 	memcpy(dst_even, x, 64);
 
 	src += 64;
 	dst_even += 64;
 
-	const uint64_t *b_odd = (const uint64_t *)src;
-	for (int j = 0; j < 8; j++) {
-	    x[j] ^= b_odd[j];
-	}
+	_scrypt_xor((unsigned char *)x, (unsigned char *)x, src, 64);
 	_salsa20_block((unsigned char *)x, (unsigned char *)x, 8);
 	memcpy(dst_odd, x, 64);
 
@@ -115,21 +121,21 @@ static inline void _scrypt_mix(int r, unsigned char * restrict b, unsigned char 
 
 static inline void _scrypt_romix(int r, unsigned char *b, int n, unsigned char *v, unsigned char *y)
 {
-    int i;
-    unsigned int j;
-    unsigned char *x;
-    unsigned long blockSize;
+    if (r <= 0 || n <= 1 || (n & (n - 1)) != 0 || !b || !v || !y) {
+	return;
+    }
 
-    blockSize = 128 * r;
-    x = b;
+    const size_t blockSize = (size_t)128 * (size_t)r;
+    const size_t mask = (size_t)n - 1;
+    unsigned char *x = b;
 
-    for(i = 0; i < n; i++){
+    for (size_t i = 0; i < (size_t)n; i++) {
 	memcpy(v + i * blockSize, x, blockSize);
 	_scrypt_mix(r, x, y);
     }
 
-    for(i = 0; i < n; i++){
-	j = LOAD32LE(x + blockSize - 64) & (n - 1);
+    for (size_t i = 0; i < (size_t)n; i++) {
+	size_t j = (size_t)LOAD32LE(x + blockSize - 64) & mask;
 	_scrypt_xor(x, x, v + j * blockSize, blockSize);
 	_scrypt_mix(r, x, y);
     }

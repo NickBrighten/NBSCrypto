@@ -186,16 +186,17 @@ int bcrypt_verify_password(const unsigned char *key, const unsigned char *hash)
 	return NBSCrypto_ERROR;
     }
 
+    n = sizeof(salt);
     error = radix64_decode(hash + 7, 22, salt, &n);
-    if (error || n != 16) {
-	ret = error ? error : NBSCrypto_ERROR;
+    if (error != NBSCrypto_OK || n != 16) {
+	ret = NBSCrypto_ERROR;
 	goto cleanup;
     }
 
-    n = 0;
+    n = sizeof(temp);
     error = _bcrypt(v, cost, salt, key, temp, &n);
-    if (error) {
-	ret = error ? error : NBSCrypto_ERROR;
+    if (error != NBSCrypto_OK) {
+	ret = NBSCrypto_ERROR;
 	goto cleanup;
     }
 
