@@ -442,6 +442,10 @@
 		1D4B76022FC5EFAD00159BB6 /* swifftx.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D4B76002FC5EFAD00159BB6 /* swifftx.c */; };
 		1D4B76032FC5EFAD00159BB6 /* swifftx.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D4B76002FC5EFAD00159BB6 /* swifftx.c */; };
 		1D4B76042FC5EFAD00159BB6 /* swifftx.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D4B76002FC5EFAD00159BB6 /* swifftx.c */; };
+		1D59D75E30C4521C00BD3A76 /* ml-kem-512.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D59D75D30C4521C00BD3A76 /* ml-kem-512.c */; };
+		1D59D75F30C4521C00BD3A76 /* ml-kem-512.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D59D75D30C4521C00BD3A76 /* ml-kem-512.c */; };
+		1D59D76030C4521C00BD3A76 /* ml-kem-512.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D59D75D30C4521C00BD3A76 /* ml-kem-512.c */; };
+		1D59D76130C4521C00BD3A76 /* ml-kem-512.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D59D75D30C4521C00BD3A76 /* ml-kem-512.c */; };
 		1D5BB350308126460041CE61 /* bcrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D5BB34F308126460041CE61 /* bcrypt.c */; };
 		1D5BB351308126460041CE61 /* bcrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D5BB34F308126460041CE61 /* bcrypt.c */; };
 		1D5BB352308126460041CE61 /* bcrypt.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D5BB34F308126460041CE61 /* bcrypt.c */; };
@@ -645,6 +649,7 @@
 		1D419ED82FC06DC8003A7B83 /* base64.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = base64.c; sourceTree = "<group>"; tabWidth = 8; };
 		1D419ED92FC06DC9003A7B83 /* base32.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = base32.c; sourceTree = "<group>"; tabWidth = 8; };
 		1D4B76002FC5EFAD00159BB6 /* swifftx.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = swifftx.c; sourceTree = "<group>"; tabWidth = 8; };
+		1D59D75D30C4521C00BD3A76 /* ml-kem-512.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = "ml-kem-512.c"; sourceTree = "<group>"; tabWidth = 8; };
 		1D5BB34F308126460041CE61 /* bcrypt.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = bcrypt.c; sourceTree = "<group>"; tabWidth = 8; };
 		1D5BB354308141700041CE61 /* radix64.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = radix64.c; sourceTree = "<group>"; tabWidth = 8; };
 		1D5BEB652FC9E16600865E11 /* bluemidnightwish.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = bluemidnightwish.c; sourceTree = "<group>"; tabWidth = 8; };
@@ -758,6 +763,7 @@
 				1D419D822FC06C2E003A7B83 /* misc */,
 				1D419D3B2FC06BC2003A7B83 /* modes */,
 				1D419D2F2FC06A6D003A7B83 /* nbs_crypto.h */,
+				1D59D75C30C451F400BD3A76 /* pqc */,
 			);
 			path = src;
 			sourceTree = "<group>";
@@ -933,6 +939,14 @@
 				1D5BB354308141700041CE61 /* radix64.c */,
 			);
 			path = bases;
+			sourceTree = "<group>";
+		};
+		1D59D75C30C451F400BD3A76 /* pqc */ = {
+			isa = PBXGroup;
+			children = (
+				1D59D75D30C4521C00BD3A76 /* ml-kem-512.c */,
+			);
+			path = pqc;
 			sourceTree = "<group>";
 		};
 		1DB66ADF30963B1600CB338B /* kdf */ = {
@@ -1281,6 +1295,7 @@
 				1D419D6E2FC06BDA003A7B83 /* ofb.c in Sources */,
 				1DA577D5302797BC00494005 /* siv.c in Sources */,
 				1D419D7E2FC06BDA003A7B83 /* xts.c in Sources */,
+				1D59D75E30C4521C00BD3A76 /* ml-kem-512.c in Sources */,
 				1D419D1A2FC0695B003A7B83 /* NBSCryptoBases.m in Sources */,
 				1D419D162FC0695B003A7B83 /* NBSCryptoCrypt.m in Sources */,
 				1D419D2A2FC0695B003A7B83 /* NBSCryptoHash.m in Sources */,
@@ -1409,6 +1424,7 @@
 				1D419D6F2FC06BDA003A7B83 /* ofb.c in Sources */,
 				1DA577D6302797BC00494005 /* siv.c in Sources */,
 				1D419D7F2FC06BDA003A7B83 /* xts.c in Sources */,
+				1D59D75F30C4521C00BD3A76 /* ml-kem-512.c in Sources */,
 				1D419D1B2FC0695B003A7B83 /* NBSCryptoBases.m in Sources */,
 				1D419D172FC0695B003A7B83 /* NBSCryptoCrypt.m in Sources */,
 				1D419D2B2FC0695B003A7B83 /* NBSCryptoHash.m in Sources */,
@@ -1537,6 +1553,7 @@
 				1D419D702FC06BDA003A7B83 /* ofb.c in Sources */,
 				1DA577D7302797BC00494005 /* siv.c in Sources */,
 				1D419D802FC06BDA003A7B83 /* xts.c in Sources */,
+				1D59D76030C4521C00BD3A76 /* ml-kem-512.c in Sources */,
 				1D419D1C2FC0695B003A7B83 /* NBSCryptoBases.m in Sources */,
 				1D419D182FC0695B003A7B83 /* NBSCryptoCrypt.m in Sources */,
 				1D419D2C2FC0695B003A7B83 /* NBSCryptoHash.m in Sources */,
@@ -1664,6 +1681,7 @@
 				1D419D712FC06BDA003A7B83 /* ofb.c in Sources */,
 				1DA577D8302797BC00494005 /* siv.c in Sources */,
 				1D419D812FC06BDA003A7B83 /* xts.c in Sources */,
+				1D59D76130C4521C00BD3A76 /* ml-kem-512.c in Sources */,
 				1D419D1D2FC0695B003A7B83 /* NBSCryptoBases.m in Sources */,
 				1D419D192FC0695B003A7B83 /* NBSCryptoCrypt.m in Sources */,
 				1D419D2D2FC0695B003A7B83 /* NBSCryptoHash.m in Sources */,
@@ -1732,7 +1750,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 261201;
+				CURRENT_PROJECT_VERSION = 261218;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1764,7 +1782,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 261201;
+				CURRENT_PROJECT_VERSION = 261218;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1793,7 +1811,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 261201;
+				CURRENT_PROJECT_VERSION = 261218;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1824,7 +1842,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 261201;
+				CURRENT_PROJECT_VERSION = 261218;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
