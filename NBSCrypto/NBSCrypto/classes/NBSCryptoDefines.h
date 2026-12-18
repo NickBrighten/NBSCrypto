@@ -135,35 +135,35 @@ typedef enum NBSCrypto_BASE : NSUInteger {
 ///	NBSCrypto_BASE16MODE
 ///	@discussion	Base16 modes for NBSCryptoBases [base16_encode:] [base16_decode:]
 typedef enum NBSCrypto_BASE16MODE : NSUInteger {
-    NBSCrypto_BASE16MODE_LOWERCASE		=  0,
-    NBSCrypto_BASE16MODE_UPPERCASE		=  1
+    NBSCrypto_BASE16MODE_LOWERCASE,
+    NBSCrypto_BASE16MODE_UPPERCASE
 } NBSCrypto_BASE16MODE;
 
 
 ///	NBSCrypto_BASE32MODE
 ///	@discussion	Base32 modes for NBSCryptoBases [base32_encode:] [base32_decode:]
 typedef enum NBSCrypto_BASE32MODE : NSUInteger {
-    NBSCrypto_BASE32MODE_RFC4648		=  0,
-    NBSCrypto_BASE32MODE_BASE32HEX		=  1,
-    NBSCrypto_BASE32MODE_ZBASE32		=  2,
-    NBSCrypto_BASE32MODE_CROCKFORD		=  3
+    NBSCrypto_BASE32MODE_RFC4648,
+    NBSCrypto_BASE32MODE_BASE32HEX,
+    NBSCrypto_BASE32MODE_ZBASE32,
+    NBSCrypto_BASE32MODE_CROCKFORD
 } NBSCrypto_BASE32MODE;
 
 
 ///	NBSCrypto_BASE64MODE
 ///	@discussion	Base64 modes for NBSCryptoBases [base64_encode:] [base64_decode:]
 typedef enum NBSCrypto_BASE64MODE : NSUInteger {
-    NBSCrypto_BASE64MODE_DEFAULT		=  0,
-    NBSCrypto_BASE64MODE_RFC4648		=  1,	//URLSAFE
-    NBSCrypto_BASE64MODE_RFC4648_STRICT		=  2	//URLSAFE
+    NBSCrypto_BASE64MODE_DEFAULT,
+    NBSCrypto_BASE64MODE_RFC4648,	//URLSAFE
+    NBSCrypto_BASE64MODE_RFC4648_STRICT	//URLSAFE
 } NBSCrypto_BASE64MODE;
 
 
 ///	NBSCrypto_CIPHER_IO
 ///	@discussion	Input and/or Output format for NBSCryptoCrypt [encryptString:] [decryptString:]
 typedef enum NBSCrypto_CIPHER_IO : NSUInteger {
-    NBSCrypto_CIPHER_IO_BASE64			=  1,
-    NBSCrypto_CIPHER_IO_HEX			=  2,
+    NBSCrypto_CIPHER_IO_BASE64,
+    NBSCrypto_CIPHER_IO_HEX,
 } NBSCrypto_CIPHER_IO;
 
 
@@ -1282,6 +1282,7 @@ typedef enum NBSCrypto_CIPHER : NSUInteger {
     NBSCrypto_CIPHER_CAST128_F8			= NBSCrypto_CIPHER_CAST5_F8,
     NBSCrypto_CIPHER_CAST128_OCB		= NBSCrypto_CIPHER_CAST5_OCB,
     NBSCrypto_CIPHER_CAST128_OFB		= NBSCrypto_CIPHER_CAST5_OFB,
+    NBSCrypto_CIPHER_CAST6			= NBSCrypto_CIPHER_CAST6_256_ECB,
     NBSCrypto_CIPHER_CAST6_128			= NBSCrypto_CIPHER_CAST6_128_ECB,
     NBSCrypto_CIPHER_CAST6_160			= NBSCrypto_CIPHER_CAST6_160_ECB,
     NBSCrypto_CIPHER_CAST6_192			= NBSCrypto_CIPHER_CAST6_192_ECB,
@@ -1756,46 +1757,46 @@ typedef enum NBSCrypto_HASH : NSUInteger {
 ///	NBSCrypto_ARGON2
 ///	@discussion	ARGON2-TYPE
 typedef enum NBSCrypto_ARGON2_TYPE : NSUInteger {
-    NBSCrypto_ARGON2_TYPE_D			=  0,
-    NBSCrypto_ARGON2_TYPE_I			=  1,
-    NBSCrypto_ARGON2_TYPE_ID			=  2,
+    NBSCrypto_ARGON2_TYPE_D,
+    NBSCrypto_ARGON2_TYPE_I,
+    NBSCrypto_ARGON2_TYPE_ID,
 } NBSCrypto_ARGON2_TYPE;
 
 
 ///	NBSCrypto_BCRYPT
 ///	@discussion	BCRYPT-Versions
 typedef enum NBSCrypto_BCRYPT_VERSION : NSUInteger {
-    NBSCrypto_BCRYPT_VERSION_A			=  0,
-    NBSCrypto_BCRYPT_VERSION_B			=  1,
-    NBSCrypto_BCRYPT_VERSION_X			=  2,
-    NBSCrypto_BCRYPT_VERSION_Y			=  3,
+    NBSCrypto_BCRYPT_VERSION_A,
+    NBSCrypto_BCRYPT_VERSION_B,
+    NBSCrypto_BCRYPT_VERSION_X,
+    NBSCrypto_BCRYPT_VERSION_Y,
 } NBSCrypto_BCRYPT_VERSION;
 
 
 ///	NBSCrypto_MAC
 ///	@discussion	MAC-Algorithms
 typedef enum NBSCrypto_MAC : NSUInteger {
-    NBSCrypto_MAC_NONE				=  0,
-    NBSCrypto_MAC_BLAKE2B_160			=  1,
-    NBSCrypto_MAC_BLAKE2B_256			=  2,
-    NBSCrypto_MAC_BLAKE2B_384			=  3,
-    NBSCrypto_MAC_BLAKE2B_512			=  4,
-    NBSCrypto_MAC_BLAKE2S_128			=  5,
-    NBSCrypto_MAC_BLAKE2S_160			=  6,
-    NBSCrypto_MAC_BLAKE2S_224			=  7,
-    NBSCrypto_MAC_BLAKE2S_256			=  8,
-    NBSCrypto_MAC_F9				=  9,
-    NBSCrypto_MAC_GMAC				= 10,
-    NBSCrypto_MAC_HMAC				= 11,
-    NBSCrypto_MAC_KMAC_128			= 12,
-    NBSCrypto_MAC_KMAC_128_XOF			= 13,
-    NBSCrypto_MAC_KMAC_256			= 14,
-    NBSCrypto_MAC_KMAC_256_XOF			= 15,
-    NBSCrypto_MAC_OMAC				= 16,
-    NBSCrypto_MAC_PELICAN			= 17,
-    NBSCrypto_MAC_PMAC				= 18,
-    NBSCrypto_MAC_POLY1305			= 19,
-    NBSCrypto_MAC_XCBC				= 20,
+    NBSCrypto_MAC_NONE,
+    NBSCrypto_MAC_BLAKE2B_160,
+    NBSCrypto_MAC_BLAKE2B_256,
+    NBSCrypto_MAC_BLAKE2B_384,
+    NBSCrypto_MAC_BLAKE2B_512,
+    NBSCrypto_MAC_BLAKE2S_128,
+    NBSCrypto_MAC_BLAKE2S_160,
+    NBSCrypto_MAC_BLAKE2S_224,
+    NBSCrypto_MAC_BLAKE2S_256,
+    NBSCrypto_MAC_F9,
+    NBSCrypto_MAC_GMAC,
+    NBSCrypto_MAC_HMAC,
+    NBSCrypto_MAC_KMAC_128,
+    NBSCrypto_MAC_KMAC_128_XOF,
+    NBSCrypto_MAC_KMAC_256,
+    NBSCrypto_MAC_KMAC_256_XOF,
+    NBSCrypto_MAC_OMAC,
+    NBSCrypto_MAC_PELICAN,
+    NBSCrypto_MAC_PMAC,
+    NBSCrypto_MAC_POLY1305,
+    NBSCrypto_MAC_XCBC,
     NBSCrypto_MAC_CMAC				= NBSCrypto_MAC_OMAC,
 } NBSCrypto_MAC;
 
@@ -1823,10 +1824,10 @@ typedef enum NBSCrypto_BLAKE2SMAC : NSUInteger {
 ///	NBSCrypto_KMAC
 ///	@discussion	KMAC-Algorithms
 typedef enum NBSCrypto_KMAC : NSUInteger {
-    NBSCrypto_KMAC_128				= 1,
-    NBSCrypto_KMAC_128_XOF			= 2,
-    NBSCrypto_KMAC_256				= 3,
-    NBSCrypto_KMAC_256_XOF			= 4,
+    NBSCrypto_KMAC_128,
+    NBSCrypto_KMAC_128_XOF,
+    NBSCrypto_KMAC_256,
+    NBSCrypto_KMAC_256_XOF,
 } NBSCrypto_KMAC;
 
 
@@ -1859,9 +1860,7 @@ typedef enum NBSCrypto_MAC_CIPHER : NSUInteger {
     NBSCrypto_MAC_CIPHER_CAMELLIA_192		= NBSCrypto_CIPHER_CAMELLIA_192,
     NBSCrypto_MAC_CIPHER_CAMELLIA_256		= NBSCrypto_CIPHER_CAMELLIA_256,
     NBSCrypto_MAC_CIPHER_CAST5			= NBSCrypto_CIPHER_CAST5,
-    NBSCrypto_MAC_CIPHER_CAST6_128		= NBSCrypto_CIPHER_CAST6_128,
-    NBSCrypto_MAC_CIPHER_CAST6_192		= NBSCrypto_CIPHER_CAST6_192,
-    NBSCrypto_MAC_CIPHER_CAST6_256		= NBSCrypto_CIPHER_CAST6_256,
+    NBSCrypto_MAC_CIPHER_CAST6			= NBSCrypto_CIPHER_CAST6,
     NBSCrypto_MAC_CIPHER_DES			= NBSCrypto_CIPHER_DES,
     NBSCrypto_MAC_CIPHER_DES_EDE		= NBSCrypto_CIPHER_DES_EDE,
     NBSCrypto_MAC_CIPHER_DES_EDE2		= NBSCrypto_CIPHER_DES_EDE,

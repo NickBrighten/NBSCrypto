@@ -378,11 +378,11 @@ unsigned char *_charFromHex(const char *str)
 		cbc_encrypt((const unsigned char *)[sTE UTF8String], eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -434,12 +434,12 @@ unsigned char *_charFromHex(const char *str)
 		ccm_done(tag, &taglen, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			[self setTAG:[self _hexFromChar:tag withLength:taglen]];
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
@@ -471,11 +471,11 @@ unsigned char *_charFromHex(const char *str)
 		cfb_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -507,11 +507,11 @@ unsigned char *_charFromHex(const char *str)
 		ctr_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -558,12 +558,12 @@ unsigned char *_charFromHex(const char *str)
 		eax_done(tag, &taglen, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			[self setTAG:[self _hexFromChar:tag withLength:taglen]];
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
@@ -581,7 +581,7 @@ unsigned char *_charFromHex(const char *str)
 
 	    if (eod) {
 		switch (_inputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			unsigned long eTL = dTE.length;
 			unsigned char eT[eTL];
 			base64_decode(dTE.bytes, dTE.length, eT, &eTL);
@@ -594,7 +594,7 @@ unsigned char *_charFromHex(const char *str)
 
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			unsigned long eTL = dTE.length / 2;
 			const unsigned char *eT = _charFromHex(dTE.bytes);
 
@@ -622,11 +622,11 @@ unsigned char *_charFromHex(const char *str)
 		ecb_encrypt((const unsigned char *)[sTE UTF8String], eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -659,11 +659,11 @@ unsigned char *_charFromHex(const char *str)
 		f8_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -710,12 +710,12 @@ unsigned char *_charFromHex(const char *str)
 		gcm_done(tag, &taglen, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			[self setTAG:[self _hexFromChar:tag withLength:taglen]];
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
@@ -754,12 +754,12 @@ unsigned char *_charFromHex(const char *str)
 		gcm_siv_crypt(0, (const unsigned char *)[sKEY UTF8String], (unsigned long)sKEY.length, (const unsigned char *)[sIV UTF8String], (unsigned long)sIV.length, (const unsigned char *)[sAAD UTF8String], (unsigned long)sAAD.length, (unsigned char*)dTE.bytes, eTL, eT, tag, &taglen, 1);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			[self setTAG:[self _hexFromChar:tag withLength:taglen]];
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
@@ -791,11 +791,11 @@ unsigned char *_charFromHex(const char *str)
 		lrw_encrypt((unsigned char*)dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -840,12 +840,12 @@ unsigned char *_charFromHex(const char *str)
 		ocb_done(dTE.bytes, eT, 0, tag, &taglen, 0, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			[self setTAG:[self _hexFromChar:tag withLength:taglen]];
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
@@ -892,12 +892,12 @@ unsigned char *_charFromHex(const char *str)
 		ocb3_done(tag, &taglen, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			[self setTAG:[self _hexFromChar:tag withLength:taglen]];
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
@@ -929,11 +929,11 @@ unsigned char *_charFromHex(const char *str)
 		ofb_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -964,11 +964,11 @@ unsigned char *_charFromHex(const char *str)
 		siv_encrypt_memory(0, (const unsigned char *)[sKEY UTF8String], sKEY.length, 1, (const unsigned char *)[sAAD UTF8String], (unsigned long)sAAD.length, dTE.bytes, dTE.length, eT, &eTL);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -997,11 +997,11 @@ unsigned char *_charFromHex(const char *str)
 		xts_encrypt(dTE.bytes, eT, eTL, (unsigned char *)[sIV UTF8String], &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1034,11 +1034,11 @@ unsigned char *_charFromHex(const char *str)
 		chacha_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1071,11 +1071,11 @@ unsigned char *_charFromHex(const char *str)
 		chacha_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1108,11 +1108,11 @@ unsigned char *_charFromHex(const char *str)
 		chacha_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1152,12 +1152,12 @@ unsigned char *_charFromHex(const char *str)
 		chacha8poly1305_encrypt((const unsigned char *)[sKEY UTF8String], (unsigned long)sKEY.length, (const unsigned char *)[sIV UTF8String], (unsigned long)sIV.length, (const unsigned char *)[sAAD UTF8String], (unsigned long)sAAD.length, dTE.bytes, eT, eTL, tag, taglen);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			break;
 		    }
 		}
@@ -1195,12 +1195,12 @@ unsigned char *_charFromHex(const char *str)
 		chacha12poly1305_encrypt((const unsigned char *)[sKEY UTF8String], (unsigned long)sKEY.length, (const unsigned char *)[sIV UTF8String], (unsigned long)sIV.length, (const unsigned char *)[sAAD UTF8String], (unsigned long)sAAD.length, dTE.bytes, eT, eTL, tag, taglen);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			break;
 		    }
 		}
@@ -1238,12 +1238,12 @@ unsigned char *_charFromHex(const char *str)
 		chacha20poly1305_encrypt((const unsigned char *)[sKEY UTF8String], (unsigned long)sKEY.length, (const unsigned char *)[sIV UTF8String], (unsigned long)sIV.length, (const unsigned char *)[sAAD UTF8String], (unsigned long)sAAD.length, dTE.bytes, eT, eTL, tag, taglen);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			break;
 		    }
 		}
@@ -1275,11 +1275,11 @@ unsigned char *_charFromHex(const char *str)
 		rabbit_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1312,11 +1312,11 @@ unsigned char *_charFromHex(const char *str)
 		rc4_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1350,11 +1350,11 @@ unsigned char *_charFromHex(const char *str)
 		salsa_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1388,11 +1388,11 @@ unsigned char *_charFromHex(const char *str)
 		salsa_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{ //HEX
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1426,11 +1426,11 @@ unsigned char *_charFromHex(const char *str)
 		salsa_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1464,11 +1464,11 @@ unsigned char *_charFromHex(const char *str)
 		sober128_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1502,11 +1502,11 @@ unsigned char *_charFromHex(const char *str)
 		sosemanuk_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1540,11 +1540,11 @@ unsigned char *_charFromHex(const char *str)
 		trivium_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1577,11 +1577,11 @@ unsigned char *_charFromHex(const char *str)
 		salsa_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1614,11 +1614,11 @@ unsigned char *_charFromHex(const char *str)
 		salsa_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }
@@ -1651,11 +1651,11 @@ unsigned char *_charFromHex(const char *str)
 		salsa_encrypt(dTE.bytes, eT, eTL, &m);
 
 		switch (_outputformat) {
-		    case 1:{ //BASE64
+		    case NBSCrypto_CIPHER_IO_BASE64:{
 			r = [self _base64FromChar:eT withLength:eTL];
 			break;
 		    }
-		    case 2:{ //HEX
+		    case NBSCrypto_CIPHER_IO_HEX:{
 			r = [self _hexFromChar:eT withLength:eTL];
 			break;
 		    }

@@ -302,7 +302,7 @@ int scrypt_verify_password(const unsigned char *key, const unsigned char *hash)
     base64_encode(out, outlen, b64, &b64len);
     b64[b64len] = '\0';
 
-    if (b64len == len) {
+    if (b64len >= len) {
 	unsigned char diff = 0;
 	for (unsigned long i = 0; i < len; i++) {
 	    diff |= (unsigned char)b64[i] ^ (unsigned char)temphash[i];

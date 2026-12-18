@@ -3,7 +3,7 @@
 //
 
 #include "nbs_crypto.h"
-
+#include <Security/Security.h>
 
 
 
@@ -235,56 +235,55 @@ void copy_or_zeromem(const unsigned char *in, unsigned char *out, unsigned long 
     }
 }
 
+int randombytes(void *buf, size_t n)
+{
+    arc4random_buf(buf, n);
+    return 0;
+}
+
 unsigned char* generateSaltOrPassword(int length, int outputFormat)
 {
+    if (length <= 0) {
+	return NULL;
+    }
+
     const char r64[] = "./ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-    int r64Size = sizeof(r64) - 1;
-
     const char b64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    int b64Size = sizeof(b64) - 1;
-
     const char hex[] = "0123456789abcdef";
-    int hexSize = sizeof(hex) - 1;
 
+    uint32_t r64Size = sizeof(r64) - 1;
+    uint32_t b64Size = sizeof(b64) - 1;
+    uint32_t hexSize = sizeof(hex) - 1;
+
+    const char *charset;
+    uint32_t charsetSize;
+
+    switch (outputFormat) {
+	case 1:
+	    charset = b64;
+	    charsetSize = b64Size;
+	    break;
+	case 2:
+	    charset = hex;
+	    charsetSize = hexSize;
+	    break;
+	case 0:
+	default:
+	    charset = r64;
+	    charsetSize = r64Size;
+	    break;
+    }
 
     unsigned char *pw = malloc((length + 1) * sizeof(unsigned char));
-    if(!pw){return NULL;}
-
-    FILE *rand = fopen("/dev/urandom", "r");
-    if (!rand) {
-	free(pw);
+    if (!pw) {
 	return NULL;
     }
 
     for (int i = 0; i < length; i++) {
-	unsigned int rval;
-	if (fread(&rval, sizeof(rval), 1, rand) != 1) {
-	    fclose(rand);
-	    free(pw);
-	    return NULL;
-	}
-	switch (outputFormat) {
-	    case 0:{
-		pw[i] = (unsigned char)r64[rval % r64Size];
-		break;
-	    }
-	    case 1:{
-		pw[i] = (unsigned char)b64[rval % b64Size];
-		break;
-	    }
-	    case 2: {
-		pw[i] = (unsigned char)hex[rval % hexSize];
-		break;
-	    }
-
-	    default:{
-		pw[i] = (unsigned char)r64[rval % r64Size];
-		break;
-	    }
-	}
+	uint32_t rval = arc4random_uniform(charsetSize);
+	pw[i] = (unsigned char)charset[rval];
     }
-    pw[length] = '\0';
 
-    fclose(rand);
+    pw[length] = '\0';
     return pw;
 }
