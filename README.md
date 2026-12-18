@@ -1,4 +1,4 @@
-[![CodeQL](https://github.com/NickBrighten/NBSCrypto/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/NickBrighten/NBSCrypto/actions/workflows/github-code-scanning/codeql)
+[![CodeQL](https://github.com/NickBrighten/NBSCrypto/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/NickBrighten/NBSCrypto/actions/workflows/github-code-scanning/codeql) [![GitHub Advanced Security](https://github.com/NickBrighten/NBSCrypto/actions/workflows/agents/github-advanced-security/badge.svg)](https://github.com/NickBrighten/NBSCrypto/actions/workflows/agents/github-advanced-security)
 
 <sup>
 <pre>
