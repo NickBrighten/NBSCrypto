@@ -8,14 +8,16 @@
 </pre>
 </sup>
 
-NBSCrypto is an extremely lightweight cryptography framework for iOS, iPadOS, macOS, tvOS, and watchOS.
+# NBSCrypto - Lightweight C & Objective-C Cryptography Framework for Apple Platforms
+**NBSCrypto** is an open-source, zero-dependency cryptography library written in **C and Objective-C** for **iOS, iPadOS, macOS, tvOS and watchOS**. Designed for seamless intregation into **Swift** and **Objective-C** projects via `.xcframework`, it provides a wide collection of symmetric block and stream ciphers, cryptography hash functions, password hashing algorithms (KDFs), and message authentification codes (MACs).
+<br/>
+<br/>
 
-It includes encryption and decryption algorithms - along with their supported encryption modes - as well as hash algorithms, key derivation functions (KDFs), and both hash-based and cipher-based message authentication codes (MACs).
-
-NSCrypto is written in `Objective-C` and `C` and is compatible to iOS 9.0 and higher, macOS 10.10 and higher, tvOS 9.0 and higher and watchOS 2.0 and higher and can be integrate into SWIFT and Objective-C.
-
-This repository include the whole Xcode project with all targets, ready to build.
-#
+## Key Features & Use Cases
+* **Broad Algorithm Coverage:** Over 45+ symmetric cipher, 50+ hash and checksum algorithms, modern password KDFs, and 12+ MAC schemes in one lightweight package.
+* **Apple Ecosystem Ready:** Support deployment targets starting from iOS 9.0, macOS 10.10, tvOS 9.0 and watchOS 2.0 on both physical devices and simulatiors.
+* **Verified Correctness:** Validated against official Known Answer Test (KAT) to ensure standard-compliant  cryptographic output.
+* **Easy Integrations:** Ready-to-Build Xcode targets and precompiled `.xcframework` bundles for Swift and Objective-C apps.
 <br/>
 <br/>
 
