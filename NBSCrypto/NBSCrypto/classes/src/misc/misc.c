@@ -7,7 +7,7 @@
 
 
 
-#define CIPHER_TBL_SIZE	43
+#define CIPHER_TBL_SIZE	44
 #define HASH_TBL_SIZE	254
 
 

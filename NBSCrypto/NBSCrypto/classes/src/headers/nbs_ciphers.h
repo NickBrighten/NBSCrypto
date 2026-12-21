@@ -183,6 +183,14 @@ struct xtea_state{
     unsigned long A[32], B[32];
 };
 
+struct zuc_state{
+    uint32_t r1;
+    uint32_t r2;
+    uint32_t s[16];
+    uint32_t ks;
+    size_t n;
+};
+
 
 
 
@@ -229,6 +237,7 @@ typedef union cipher_state{
     struct trivium_state	trivium;
     struct twofish_state	twofish;
     struct xtea_state		xtea;
+    struct zuc_state		zuc;
 
     void   *data;
 } cipher_state;
@@ -598,6 +607,14 @@ int  xtea_encrypt(const unsigned char *pt, unsigned char *ct, const cipher_state
 int  xtea_decrypt(const unsigned char *ct, unsigned char *pt, const cipher_state *cs);
 void xtea_done(cipher_state *cs);
 extern const struct cipher_descriptor xtea_desc;
+
+
+#pragma mark ZUC
+int  zuc_setup(const unsigned char *key, int keylen, const unsigned char *iv, int ivlen, int num_rounds, cipher_state *cs);
+int  zuc_encrypt(const unsigned char *pt, unsigned char *ct, unsigned long len, cipher_state *cs);
+int  zuc_decrypt(const unsigned char *ct, unsigned char *pt, unsigned long len, cipher_state *cs);
+void zuc_done(cipher_state *cs);
+extern const struct cipher_descriptor zuc_desc;
 
 
 

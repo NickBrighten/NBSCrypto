@@ -510,6 +510,10 @@
 		1DBC74B4307A829D0040BB94 /* magma.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DBC74B2307A829D0040BB94 /* magma.c */; };
 		1DBC74B5307A829D0040BB94 /* magma.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DBC74B2307A829D0040BB94 /* magma.c */; };
 		1DBC74B6307A829D0040BB94 /* magma.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DBC74B2307A829D0040BB94 /* magma.c */; };
+		1DDCC78430D978AD00EE27A0 /* zuc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCC78330D978AD00EE27A0 /* zuc.c */; };
+		1DDCC78530D978AD00EE27A0 /* zuc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCC78330D978AD00EE27A0 /* zuc.c */; };
+		1DDCC78630D978AD00EE27A0 /* zuc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCC78330D978AD00EE27A0 /* zuc.c */; };
+		1DDCC78730D978AD00EE27A0 /* zuc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCC78330D978AD00EE27A0 /* zuc.c */; };
 		1DE68D442FEAE7570035A45E /* md6.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DE68D432FEAE7570035A45E /* md6.c */; };
 		1DE68D452FEAE7570035A45E /* md6.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DE68D432FEAE7570035A45E /* md6.c */; };
 		1DE68D462FEAE7570035A45E /* md6.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DE68D432FEAE7570035A45E /* md6.c */; };
@@ -667,6 +671,7 @@
 		1DB66AE63096798C00CB338B /* nbs_kdf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = nbs_kdf.h; sourceTree = "<group>"; tabWidth = 8; };
 		1DB89B1A300A604000350E39 /* salsa.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = salsa.c; sourceTree = "<group>"; tabWidth = 8; };
 		1DBC74B2307A829D0040BB94 /* magma.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = magma.c; sourceTree = "<group>"; tabWidth = 8; };
+		1DDCC78330D978AD00EE27A0 /* zuc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = zuc.c; sourceTree = "<group>"; tabWidth = 8; };
 		1DE68D432FEAE7570035A45E /* md6.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = md6.c; sourceTree = "<group>"; tabWidth = 8; };
 		1DF2D29430792BF2002370D1 /* komihash.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = komihash.h; sourceTree = "<group>"; };
 		1DF2D29530792C30002370D1 /* komihash.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = komihash.c; sourceTree = "<group>"; tabWidth = 8; };
@@ -925,6 +930,7 @@
 				1D7CAE0030680F720000EB2D /* trivium.c */,
 				1D419E6C2FC06D48003A7B83 /* twofish.c */,
 				1D419E662FC06D48003A7B83 /* xtea.c */,
+				1DDCC78330D978AD00EE27A0 /* zuc.c */,
 			);
 			path = ciphers;
 			sourceTree = "<group>";
@@ -1217,6 +1223,7 @@
 				1D7CAE0130680F720000EB2D /* trivium.c in Sources */,
 				1D419ED12FC06D4A003A7B83 /* twofish.c in Sources */,
 				1D419EB92FC06D49003A7B83 /* xtea.c in Sources */,
+				1DDCC78430D978AD00EE27A0 /* zuc.c in Sources */,
 				1D419E4A2FC06C98003A7B83 /* adler32.c in Sources */,
 				1DF7F14B2FC8C26B00CA2560 /* arirang.c in Sources */,
 				1D419E3E2FC06C98003A7B83 /* blake2b.c in Sources */,
@@ -1346,6 +1353,7 @@
 				1D7CAE0230680F720000EB2D /* trivium.c in Sources */,
 				1D419ED22FC06D4A003A7B83 /* twofish.c in Sources */,
 				1D419EBA2FC06D49003A7B83 /* xtea.c in Sources */,
+				1DDCC78530D978AD00EE27A0 /* zuc.c in Sources */,
 				1D419E4B2FC06C98003A7B83 /* adler32.c in Sources */,
 				1DF7F14C2FC8C26B00CA2560 /* arirang.c in Sources */,
 				1D419E3F2FC06C98003A7B83 /* blake2b.c in Sources */,
@@ -1457,12 +1465,12 @@
 				1D419E972FC06D49003A7B83 /* mars.c in Sources */,
 				1D1BA889300C181E00D6D33D /* multi2.c in Sources */,
 				1D419E6F2FC06D49003A7B83 /* noekeon.c in Sources */,
-				1D419E932FC06D49003A7B83 /* present.c in Sources */,
 				1D0B86183002B23600F7AD70 /* rabbit.c in Sources */,
 				1D419E8F2FC06D49003A7B83 /* rc2.c in Sources */,
 				1D419E772FC06D49003A7B83 /* rc4.c in Sources */,
 				1DA346B6305AFE5E00AD5A03 /* rc5.c in Sources */,
 				1D419E7B2FC06D49003A7B83 /* rc6.c in Sources */,
+				1D419E932FC06D49003A7B83 /* present.c in Sources */,
 				1D419EBF2FC06D49003A7B83 /* safer.c in Sources */,
 				1DB89B1D300A604000350E39 /* salsa.c in Sources */,
 				1D419EA32FC06D49003A7B83 /* seed.c in Sources */,
@@ -1475,6 +1483,7 @@
 				1D7CAE0330680F720000EB2D /* trivium.c in Sources */,
 				1D419ED32FC06D4A003A7B83 /* twofish.c in Sources */,
 				1D419EBB2FC06D49003A7B83 /* xtea.c in Sources */,
+				1DDCC78630D978AD00EE27A0 /* zuc.c in Sources */,
 				1D419E4C2FC06C98003A7B83 /* adler32.c in Sources */,
 				1DF7F14D2FC8C26B00CA2560 /* arirang.c in Sources */,
 				1D419E402FC06C98003A7B83 /* blake2b.c in Sources */,
@@ -1604,6 +1613,7 @@
 				1D7CAE0430680F720000EB2D /* trivium.c in Sources */,
 				1D419ED42FC06D4A003A7B83 /* twofish.c in Sources */,
 				1D419EBC2FC06D49003A7B83 /* xtea.c in Sources */,
+				1DDCC78730D978AD00EE27A0 /* zuc.c in Sources */,
 				1D419E4D2FC06C98003A7B83 /* adler32.c in Sources */,
 				1DF7F14E2FC8C26B00CA2560 /* arirang.c in Sources */,
 				1D419E412FC06C98003A7B83 /* blake2b.c in Sources */,
@@ -1750,7 +1760,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 261218;
+				CURRENT_PROJECT_VERSION = 261221;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1782,7 +1792,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 261218;
+				CURRENT_PROJECT_VERSION = 261221;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1811,7 +1821,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 261218;
+				CURRENT_PROJECT_VERSION = 261221;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1842,7 +1852,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 261218;
+				CURRENT_PROJECT_VERSION = 261221;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;

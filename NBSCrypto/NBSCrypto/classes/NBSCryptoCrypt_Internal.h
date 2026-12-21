@@ -54,6 +54,7 @@ typedef enum NBSCrypto_CIPHER_ID : NSUInteger {
     _CIPHER_TRIVIUM				= 41,
     _CIPHER_TWOFISH				= 42,
     _CIPHER_XTEA				= 43,
+    _CIPHER_ZUC					= 44,
 } NBSCrypto_CIPHER_ID;
 
 
@@ -90,10 +91,11 @@ typedef enum NBSCrypto_CIPHER_MODE : NSUInteger {
     _CIPHER_MODE_XSALSA8			= 30,
     _CIPHER_MODE_XSALSA12			= 31,
     _CIPHER_MODE_XSALSA20			= 32,
+    _CIPHER_MODE_ZUC				= 33,
 } NBSCrypto_CIPHER_MODE;
 
 
-static const unsigned long _CIPHER_PRESETS[1028][4] = {
+static const unsigned long _CIPHER_PRESETS[1030][4] = {
     //AES
     {NBSCrypto_CIPHER_AES_128_CBC,		_CIPHER_AES,		_BIT_LENGTH_128,	_CIPHER_MODE_CBC},
     {NBSCrypto_CIPHER_AES_128_CCM,		_CIPHER_AES,		_BIT_LENGTH_128,	_CIPHER_MODE_CCM},
@@ -1162,6 +1164,9 @@ static const unsigned long _CIPHER_PRESETS[1028][4] = {
     {NBSCrypto_CIPHER_XTEA_F8,			_CIPHER_XTEA,		_BIT_LENGTH_128,	_CIPHER_MODE_F8},
     {NBSCrypto_CIPHER_XTEA_OCB,			_CIPHER_XTEA,		_BIT_LENGTH_128,	_CIPHER_MODE_OCB},
     {NBSCrypto_CIPHER_XTEA_OFB,			_CIPHER_XTEA,		_BIT_LENGTH_128,	_CIPHER_MODE_OFB},
+    //ZUC
+    {NBSCrypto_CIPHER_ZUC_128,			_CIPHER_ZUC,		_BIT_LENGTH_128,	_CIPHER_MODE_ZUC},
+    {NBSCrypto_CIPHER_ZUC_256,			_CIPHER_ZUC,		_BIT_LENGTH_256,	_CIPHER_MODE_ZUC},
 };
 
 
