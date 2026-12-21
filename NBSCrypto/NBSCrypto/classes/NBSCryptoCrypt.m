@@ -119,6 +119,7 @@ unsigned char *_charFromHex(const char *str)
 		case _CIPHER_TRIVIUM:		{r=&trivium_desc;break;}
 		case _CIPHER_TWOFISH:		{r=&twofish_desc;break;}
 		case _CIPHER_XTEA:		{r=&xtea_desc;break;}
+		case _CIPHER_ZUC:		{r=&zuc_desc;break;}
 		default:			{r=&aes_desc;break;}
 	    }
 	    unregister_cipher(r);
@@ -286,9 +287,11 @@ unsigned char *_charFromHex(const char *str)
 	(_mode == _CIPHER_MODE_SALSA20) |
 	(_mode == _CIPHER_MODE_SOBER128) |
 	(_mode == _CIPHER_MODE_SOSEMANUK) |
+	(_mode == _CIPHER_MODE_TRIVIUM) |
 	(_mode == _CIPHER_MODE_XSALSA8) |
 	(_mode == _CIPHER_MODE_XSALSA12) |
-	(_mode == _CIPHER_MODE_XSALSA20)) {
+	(_mode == _CIPHER_MODE_XSALSA20) |
+	(_mode == _CIPHER_MODE_ZUC)) {
 	//STREAM-MODES
 	///CHACHA
 	if ((_mode == _CIPHER_MODE_CHACHA8) |
@@ -325,11 +328,17 @@ unsigned char *_charFromHex(const char *str)
 	}else if ((_mode == _CIPHER_MODE_SOBER128)|
 		  (_mode == _CIPHER_MODE_SOSEMANUK)){
 	    sIV = [self _paddingString:sIV withLength:_BIT_LENGTH_128];
+	///TRIVIUM
+	}else if (_mode == _CIPHER_MODE_TRIVIUM){
+	    sIV = [self _paddingString:sIV withLength:_BIT_LENGTH_80];
 	///XSALSA
 	}else if ((_mode == _CIPHER_MODE_XSALSA8) |
 		  (_mode == _CIPHER_MODE_XSALSA12) |
 		  (_mode == _CIPHER_MODE_XSALSA20)){
 	    sIV = [self _paddingString:sIV withLength:_BIT_LENGTH_192];
+	///ZUC
+	}else if (_mode == _CIPHER_MODE_ZUC){
+	    sIV = [self _paddingString:sIV withLength:_BIT_LENGTH_128];
 	///GCM
 	}else if (_mode == _CIPHER_MODE_GCM){
 	    sIV = [self _paddingString:sIV withLength:_BIT_LENGTH_128];
@@ -1522,7 +1531,7 @@ unsigned char *_charFromHex(const char *str)
 	    cipher_state m;
 
 
-	    trivium_setup((const unsigned char *)[sKEY UTF8String], (int)sKEY.length, (const unsigned char *)[sIV UTF8String], (int)sIV.length, 0, &m);
+	    trivium_setup((const unsigned char *)[sKEY UTF8String], 10, (const unsigned char *)[sIV UTF8String], 10, 0, &m);
 
 	    if (eod) {
 		unsigned long eTL=dTE.length;
@@ -1664,6 +1673,44 @@ unsigned char *_charFromHex(const char *str)
 	    }
 
 	    salsa_done(&m);
+	    break;
+	}
+#pragma mark ZUC
+	case _CIPHER_MODE_ZUC:{
+	    cipher_state m;
+
+
+	    zuc_setup((const unsigned char *)[sKEY UTF8String], (int)sKEY.length, (const unsigned char *)[sIV UTF8String], (int)sIV.length, 0, &m);
+
+	    if (eod) {
+		unsigned long eTL=dTE.length;
+		unsigned char eT[eTL];
+		base64_decode(dTE.bytes, dTE.length, eT, &eTL);
+
+		unsigned long dTL=eTL;
+		unsigned char dT[dTL];
+		zuc_decrypt(eT, dT, dTL, &m);
+
+		r = [self _stringFromChar:dT withLength:dTL delHStr:false];
+	    }else{
+		unsigned long eTL=dTE.length;
+		unsigned char eT[eTL];
+		zuc_encrypt(dTE.bytes, eT, eTL, &m);
+
+		switch (_outputformat) {
+		    case NBSCrypto_CIPHER_IO_BASE64:{
+			r = [self _base64FromChar:eT withLength:eTL];
+			break;
+		    }
+		    case NBSCrypto_CIPHER_IO_HEX:{
+			r = [self _hexFromChar:eT withLength:eTL];
+			break;
+		    }
+		}
+
+	    }
+
+	    zuc_done(&m);
 	    break;
 	}
 
