@@ -28,7 +28,7 @@
 
 # Key Features & Use Cases
 * **Broad Algorithm Coverage:**
-Over 45+ symmetric cipher, 50+ hash and checksum algorithms, modern key delivered password functions (KDFs), and 12+ MAC schemes in one lightweight package.
+Over 45+ symmetric ciphers, 50+ hash and checksum algorithms, modern key delivered password functions (KDFs), and 12+ MAC schemes in one lightweight package.
 
 * **Apple Ecosystem Ready:**
 Support deployment targets starting from iOS 9.0, macOS 10.10, tvOS 9.0 and watchOS 2.0 on both physical devices and simulators.
@@ -36,12 +36,13 @@ Support deployment targets starting from iOS 9.0, macOS 10.10, tvOS 9.0 and watc
 * **Verified Correctness:**
 Validated against official Known Answer Test (KAT) to ensure standard-compliant cryptographic output.
 
-* **Easy Integrations:** Ready-to-Build Xcode targets and precompiled `.framework` `.xcframework` bundles for Swift and Objective-C apps.
+* **Easy Integrations:**
+Ready-to-Build Xcode targets and precompiled `.framework` `.xcframework` bundles for Swift and Objective-C apps.
 #
 <br/>
 
 # Precompiled Builds
-Precompiled Builds will be available as multiple tagets `.xcframework` for production/deployment and simulators [here](https://github.com/NickBrighten/NBSCrypto/releases).
+Precompiled builds will be available as multiple tagets `.xcframework` for production/deployment and simulators [here](https://github.com/NickBrighten/NBSCrypto/releases).
 
 >[!NOTE]
 >An XCFramework `.xcframework` is Apple's recommended, modern format for distributing compiled binary code and frameworks. It allows developers to bundle libraries supporting multiple platforms, such as iOS, iPadOS, macOS, tvOS, visionOS and watchOS, into a single, unified package that works on both physical devices and simulators.
