@@ -223,6 +223,9 @@ Please have a look [here](https://help.github.com/articles/approving-a-pull-requ
 - __XTEA__
     - BIT-LENGTH: `128`
     - MODES: `CBC` `CFB` `CTR` `EAX` `ECB` `F8` `OCB` `OFB`
+- __ZUC__
+    - BIT-LENGTH: `128` `256`
+    - MODES: `none`
 #
 <br/>
 <br/>
