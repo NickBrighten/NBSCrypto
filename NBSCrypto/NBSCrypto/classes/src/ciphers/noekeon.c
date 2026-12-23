@@ -11,7 +11,7 @@
 const struct cipher_descriptor noekeon_desc =
 {
     "noekeon",
-    21,
+    22,
     16, 16, 16, 16,
     &noekeon_setup,
     &noekeon_encrypt,

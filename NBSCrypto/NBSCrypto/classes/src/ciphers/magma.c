@@ -11,7 +11,7 @@
 const struct cipher_descriptor magma_desc =
 {
     "magma",
-    18,
+    19,
     32, 32, 8, 32,
     &magma_setup,
     &magma_encrypt,

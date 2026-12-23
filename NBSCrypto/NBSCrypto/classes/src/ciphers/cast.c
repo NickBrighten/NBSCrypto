@@ -17,7 +17,7 @@
 const struct cipher_descriptor cast5_desc =
 {
     "cast5",
-    7,
+    8,
     5, 16, 8, 16,
     &cast5_setup,
     &cast5_encrypt,
@@ -28,7 +28,7 @@ const struct cipher_descriptor cast5_desc =
 const struct cipher_descriptor cast6_desc =
 {
     "cast6",
-    8,
+    9,
     16, 32, 16, 48,
     &cast6_setup,
     &cast6_encrypt,

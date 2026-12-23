@@ -11,7 +11,7 @@
 const struct cipher_descriptor mars_desc =
 {
     "mars",
-    19,
+    20,
     16, 56, 16, 16,
     &mars_setup,
     &mars_encrypt,

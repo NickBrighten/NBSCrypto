@@ -11,7 +11,7 @@
 const struct cipher_descriptor trivium_desc =
 {
     "trivium",
-    41,
+    42,
     10, 10, 0, 1152,
     NULL,
     NULL,

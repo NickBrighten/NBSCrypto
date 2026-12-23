@@ -11,7 +11,7 @@
 const struct cipher_descriptor blowfish_desc =
 {
     "blowfish",
-    5,
+    6,
     16, 72, 8, 16,
     &blowfish_setup,
     &blowfish_encrypt,

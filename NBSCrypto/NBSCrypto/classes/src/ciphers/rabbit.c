@@ -12,7 +12,7 @@
 const struct cipher_descriptor rabbit_desc =
 {
     "rabbit",
-    23,
+    24,
     16, 16, 8, 0,
     NULL,
     NULL,
