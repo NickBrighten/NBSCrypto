@@ -298,7 +298,13 @@ unsigned char *_charFromHex(const char *str)
 	///AEGIS
 	if (_mode == _CIPHER_MODE_AEGIS) {
 	    sIV = [self _paddingString:sIV withLength:_bitLength];
-	    sAAD = [self _paddingString:sAAD withLength:_BIT_LENGTH_256];
+	    if (_aad.length <= _BIT_LENGTH_128) {
+		sAAD = [self _paddingString:sAAD withLength:_BIT_LENGTH_128];
+	    }else if (_aad.length >= _BIT_LENGTH_256){
+		sAAD = [self _paddingString:sAAD withLength:_BIT_LENGTH_128];
+	    }else{
+		sAAD = [self _paddingString:sAAD withLength:_aad.length];
+	    }
 	///CHACHA
 	}else if ((_mode == _CIPHER_MODE_CHACHA8) |
 		  (_mode == _CIPHER_MODE_CHACHA12) |
