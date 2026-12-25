@@ -510,6 +510,10 @@
 		1DBC74B4307A829D0040BB94 /* magma.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DBC74B2307A829D0040BB94 /* magma.c */; };
 		1DBC74B5307A829D0040BB94 /* magma.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DBC74B2307A829D0040BB94 /* magma.c */; };
 		1DBC74B6307A829D0040BB94 /* magma.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DBC74B2307A829D0040BB94 /* magma.c */; };
+		1DCCFB2030DC1507003A6751 /* aegis.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DCCFB1F30DC1507003A6751 /* aegis.c */; };
+		1DCCFB2130DC1507003A6751 /* aegis.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DCCFB1F30DC1507003A6751 /* aegis.c */; };
+		1DCCFB2230DC1507003A6751 /* aegis.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DCCFB1F30DC1507003A6751 /* aegis.c */; };
+		1DCCFB2330DC1507003A6751 /* aegis.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DCCFB1F30DC1507003A6751 /* aegis.c */; };
 		1DDCC78430D978AD00EE27A0 /* zuc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCC78330D978AD00EE27A0 /* zuc.c */; };
 		1DDCC78530D978AD00EE27A0 /* zuc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCC78330D978AD00EE27A0 /* zuc.c */; };
 		1DDCC78630D978AD00EE27A0 /* zuc.c in Sources */ = {isa = PBXBuildFile; fileRef = 1DDCC78330D978AD00EE27A0 /* zuc.c */; };
@@ -671,6 +675,7 @@
 		1DB66AE63096798C00CB338B /* nbs_kdf.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = nbs_kdf.h; sourceTree = "<group>"; tabWidth = 8; };
 		1DB89B1A300A604000350E39 /* salsa.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = salsa.c; sourceTree = "<group>"; tabWidth = 8; };
 		1DBC74B2307A829D0040BB94 /* magma.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = magma.c; sourceTree = "<group>"; tabWidth = 8; };
+		1DCCFB1F30DC1507003A6751 /* aegis.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = aegis.c; sourceTree = "<group>"; tabWidth = 8; };
 		1DDCC78330D978AD00EE27A0 /* zuc.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = zuc.c; sourceTree = "<group>"; tabWidth = 8; };
 		1DE68D432FEAE7570035A45E /* md6.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = md6.c; sourceTree = "<group>"; tabWidth = 8; };
 		1DF2D29430792BF2002370D1 /* komihash.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = komihash.h; sourceTree = "<group>"; };
@@ -895,6 +900,7 @@
 		1D419E522FC06D34003A7B83 /* ciphers */ = {
 			isa = PBXGroup;
 			children = (
+				1DCCFB1F30DC1507003A6751 /* aegis.c */,
 				1D419E622FC06D48003A7B83 /* aes.c */,
 				1D419E632FC06D48003A7B83 /* anubis.c */,
 				1D419E5A2FC06D47003A7B83 /* aria.c */,
@@ -1188,6 +1194,7 @@
 				1D419EE62FC06DC9003A7B83 /* base32.c in Sources */,
 				1D419EE22FC06DC9003A7B83 /* base64.c in Sources */,
 				1D5BB355308141700041CE61 /* radix64.c in Sources */,
+				1DCCFB2030DC1507003A6751 /* aegis.c in Sources */,
 				1D419EA92FC06D49003A7B83 /* aes.c in Sources */,
 				1D419EAD2FC06D49003A7B83 /* anubis.c in Sources */,
 				1D419E892FC06D49003A7B83 /* aria.c in Sources */,
@@ -1318,6 +1325,7 @@
 				1D419EE72FC06DC9003A7B83 /* base32.c in Sources */,
 				1D419EE32FC06DC9003A7B83 /* base64.c in Sources */,
 				1D5BB356308141700041CE61 /* radix64.c in Sources */,
+				1DCCFB2130DC1507003A6751 /* aegis.c in Sources */,
 				1D419EAA2FC06D49003A7B83 /* aes.c in Sources */,
 				1D419EAE2FC06D49003A7B83 /* anubis.c in Sources */,
 				1D419E8A2FC06D49003A7B83 /* aria.c in Sources */,
@@ -1448,6 +1456,7 @@
 				1D419EE82FC06DC9003A7B83 /* base32.c in Sources */,
 				1D419EE42FC06DC9003A7B83 /* base64.c in Sources */,
 				1D5BB357308141700041CE61 /* radix64.c in Sources */,
+				1DCCFB2230DC1507003A6751 /* aegis.c in Sources */,
 				1D419EAB2FC06D49003A7B83 /* aes.c in Sources */,
 				1D419EAF2FC06D49003A7B83 /* anubis.c in Sources */,
 				1D419E8B2FC06D49003A7B83 /* aria.c in Sources */,
@@ -1578,6 +1587,7 @@
 				1D419EE92FC06DC9003A7B83 /* base32.c in Sources */,
 				1D419EE52FC06DC9003A7B83 /* base64.c in Sources */,
 				1D5BB358308141700041CE61 /* radix64.c in Sources */,
+				1DCCFB2330DC1507003A6751 /* aegis.c in Sources */,
 				1D419EAC2FC06D49003A7B83 /* aes.c in Sources */,
 				1D419EB02FC06D49003A7B83 /* anubis.c in Sources */,
 				1D419E8C2FC06D49003A7B83 /* aria.c in Sources */,
@@ -1760,7 +1770,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 261221;
+				CURRENT_PROJECT_VERSION = 261225;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1792,7 +1802,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 261221;
+				CURRENT_PROJECT_VERSION = 261225;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1821,7 +1831,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 261221;
+				CURRENT_PROJECT_VERSION = 261225;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;
@@ -1852,7 +1862,7 @@
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = NO;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 261221;
+				CURRENT_PROJECT_VERSION = 261225;
 				DEFINES_MODULE = YES;
 				DEVELOPMENT_TEAM = "";
 				DYLIB_COMPATIBILITY_VERSION = 1;

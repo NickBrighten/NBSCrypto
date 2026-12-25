@@ -11,7 +11,7 @@
 const struct cipher_descriptor serpent_desc =
 {
     "serpent",
-    35,
+    36,
     16, 32, 16, 32,
     &serpent_setup,
     &serpent_encrypt,

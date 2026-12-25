@@ -11,7 +11,7 @@
 const struct cipher_descriptor zuc_desc =
 {
     "zuc",
-    44,
+    45,
     16, 32, 32, 48,
     NULL,
     NULL,

@@ -11,7 +11,7 @@
 const struct cipher_descriptor anubis_desc =
 {
     "anubis",
-    2,
+    3,
     16, 40, 16, 12,
     &anubis_setup,
     &anubis_encrypt,
@@ -22,7 +22,7 @@ const struct cipher_descriptor anubis_desc =
 const struct cipher_descriptor anubis_tweak_desc =
 {
     "anubis-tweak",
-    3,
+    4,
     16, 40, 16, 12,
     &anubis_tweak_setup,
     &anubis_tweak_encrypt,

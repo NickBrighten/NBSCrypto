@@ -12,7 +12,7 @@
 const struct cipher_descriptor des_desc =
 {
     "des",
-    10,
+    11,
     8, 8, 8, 16,
     &des_setup,
     &des_encrypt,
@@ -22,7 +22,7 @@ const struct cipher_descriptor des_desc =
 
 const struct cipher_descriptor des3_desc = {
     "des3",
-    11,
+    12,
     16, 24, 8, 16,
     &des3_setup,
     &des3_encrypt,
@@ -33,7 +33,7 @@ const struct cipher_descriptor des3_desc = {
 const struct cipher_descriptor desx_desc =
 {
     "desx",
-    12,
+    13,
     24, 24, 8, 16,
     &desx_setup,
     &desx_encrypt,

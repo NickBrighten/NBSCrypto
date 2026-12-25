@@ -86,6 +86,9 @@ Please have a look [here](https://help.github.com/articles/approving-a-pull-requ
 <br/>
 
 # Supported Cipher-Algorithms
+- __AEGIS__
+    - BIT-LENGTH: `128` `256`
+    - MODES: `NONE`
 - __AES / RIJNDAEL__
     - BIT-LENGTH: `128` `192` `256`
     - MODES: `CBC` `CCM` `CFB` `CTR` `EAX` `ECB` `F8` `GCM` `GCM-SIV` `LRW` `OCB` `OCB3` `OFB` `SIV` `XTS`

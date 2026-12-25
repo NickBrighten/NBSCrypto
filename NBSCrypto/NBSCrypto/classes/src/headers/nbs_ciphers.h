@@ -8,6 +8,11 @@
 
 #pragma mark - CIPHER STRUCTS
 
+struct aegis_state{
+    uint32_t s128[8][4];
+    uint32_t s256[6][4];
+};
+
 struct aes_state{
     int nr;
     unsigned eK[60], dK[60];
@@ -198,6 +203,7 @@ struct zuc_state{
 typedef union cipher_state{
     char dummy[1];
 
+    struct aegis_state		aegis;
     struct aes_state		aes;
     struct anubis_state		anubis;
     struct aria_state		aria;
@@ -287,6 +293,14 @@ extern struct cipher_descriptor {
 
 
 #pragma mark - CIPHER FUNCTIONS -
+#pragma mark AEGIS
+int aegis_128l_encrypt(const unsigned char *key, unsigned long keylen, const unsigned char *nonce, unsigned long noncelen, const unsigned char *aad, unsigned long aadlen, const unsigned char *pt, unsigned char *ct, unsigned long len, unsigned char *tag, unsigned long taglen);
+int aegis_128l_decrypt(const unsigned char *key, unsigned long keylen, const unsigned char *nonce, unsigned long noncelen, const unsigned char *aad, unsigned long aadlen, const unsigned char *ct, unsigned char *pt, unsigned long len, const unsigned char *tag, unsigned long taglen);
+int aegis_256_encrypt(const unsigned char *key, unsigned long keylen, const unsigned char *nonce, unsigned long noncelen, const unsigned char *aad, unsigned long aadlen, const unsigned char *pt, unsigned char *ct, unsigned long len, unsigned char *tag, unsigned long taglen);
+int aegis_256_decrypt(const unsigned char *key, unsigned long keylen, const unsigned char *nonce, unsigned long noncelen, const unsigned char *aad, unsigned long aadlen, const unsigned char *ct, unsigned char *pt, unsigned long len, const unsigned char *tag, unsigned long taglen);
+extern const struct cipher_descriptor aegis_desc;
+
+
 #pragma mark AES
 int  aes_setup(const unsigned char *key, int keylen, int num_rounds, cipher_state *cs);
 int  aes_encrypt(const unsigned char *pt, unsigned char *ct, const cipher_state *cs);

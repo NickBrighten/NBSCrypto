@@ -11,7 +11,7 @@
 const struct cipher_descriptor camellia_desc =
 {
     "camellia",
-    6,
+    7,
     16, 32, 16, 18,
     &camellia_setup,
     &camellia_encrypt,

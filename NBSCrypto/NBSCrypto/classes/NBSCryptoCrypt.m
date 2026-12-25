@@ -76,6 +76,7 @@ unsigned char *_charFromHex(const char *str)
     for (int i=0; i<(sizeof(_CIPHER_PRESETS) / sizeof(_CIPHER_PRESETS[0])); i++) {
 	if (_CIPHER_PRESETS[i][0] == _algorithm) {
 	    switch (_CIPHER_PRESETS[i][1]) {
+		case _CIPHER_AEGIS:		{r=&aegis_desc;break;}
 		case _CIPHER_AES:		{r=&aes_desc;break;}
 		case _CIPHER_ANUBIS:		{r=&anubis_desc;break;}
 		case _CIPHER_ANUBIS_TWEAK:	{r=&anubis_tweak_desc;break;}
@@ -275,6 +276,7 @@ unsigned char *_charFromHex(const char *str)
 	(_mode == _CIPHER_MODE_GCM_SIV) |
 	(_mode == _CIPHER_MODE_OCB3) |
 	(_mode == _CIPHER_MODE_SIV) |
+	(_mode == _CIPHER_MODE_AEGIS) |
 	(_mode == _CIPHER_MODE_CHACHA8) |
 	(_mode == _CIPHER_MODE_CHACHA12) |
 	(_mode == _CIPHER_MODE_CHACHA20) |
@@ -293,10 +295,14 @@ unsigned char *_charFromHex(const char *str)
 	(_mode == _CIPHER_MODE_XSALSA20) |
 	(_mode == _CIPHER_MODE_ZUC)) {
 	//STREAM-MODES
+	///AEGIS
+	if (_mode == _CIPHER_MODE_AEGIS) {
+	    sIV = [self _paddingString:sIV withLength:_bitLength];
+	    sAAD = [self _paddingString:sAAD withLength:_BIT_LENGTH_256];
 	///CHACHA
-	if ((_mode == _CIPHER_MODE_CHACHA8) |
-	    (_mode == _CIPHER_MODE_CHACHA12) |
-	    (_mode == _CIPHER_MODE_CHACHA20)){
+	}else if ((_mode == _CIPHER_MODE_CHACHA8) |
+		  (_mode == _CIPHER_MODE_CHACHA12) |
+		  (_mode == _CIPHER_MODE_CHACHA20)){
 	    if (_iv.length <= _BIT_LENGTH_64) {
 		sIV = [self _paddingString:sIV withLength:_BIT_LENGTH_64];
 	    }else if (_iv.length >= _BIT_LENGTH_96){
@@ -1019,6 +1025,59 @@ unsigned char *_charFromHex(const char *str)
 	    }
 
 	    xts_done(&m);
+	    break;
+	}
+#pragma mark AEGIS
+	case _CIPHER_MODE_AEGIS:{
+
+	    if (eod) {
+		unsigned long eTL=dTE.length;
+		unsigned char eT[eTL];
+		base64_decode(dTE.bytes, dTE.length, eT, &eTL);
+
+		unsigned long dTL=eTL;
+		unsigned char dT[dTL];
+		unsigned long taglen = _BIT_LENGTH_256;
+		unsigned char tag[taglen];
+
+		if (_bitLength == _BIT_LENGTH_128) {
+		    aegis_128l_decrypt((const unsigned char *)[sKEY UTF8String], (unsigned long)sKEY.length, (const unsigned char *)[sIV UTF8String], (unsigned long)sIV.length, (const unsigned char *)[sAAD UTF8String], (unsigned long)sAAD.length, eT, dT, dTL, tag, taglen);
+		}
+		if (_bitLength == _BIT_LENGTH_256) {
+		    aegis_256_decrypt((const unsigned char *)[sKEY UTF8String], (unsigned long)sKEY.length, (const unsigned char *)[sIV UTF8String], (unsigned long)sIV.length, (const unsigned char *)[sAAD UTF8String], (unsigned long)sAAD.length, eT, dT, dTL, tag, taglen);
+		}
+
+		if ([[self _base64FromChar:tag withLength:taglen] isEqual:[self getTAG]]) {
+		    r = [self _stringFromChar:dT withLength:dTL delHStr:false];
+		}else{
+		    r=0;
+		}
+	    }else{
+		unsigned long eTL=dTE.length;
+		unsigned char eT[eTL];
+		unsigned long taglen = _BIT_LENGTH_256;
+		unsigned char tag[taglen];
+
+		if (_bitLength == _BIT_LENGTH_128) {
+		    aegis_128l_encrypt((const unsigned char *)[sKEY UTF8String], (unsigned long)sKEY.length, (const unsigned char *)[sIV UTF8String], (unsigned long)sIV.length, (const unsigned char *)[sAAD UTF8String], (unsigned long)sAAD.length, dTE.bytes, eT, eTL, tag, taglen);
+		}
+		if (_bitLength == _BIT_LENGTH_256) {
+		    aegis_256_encrypt((const unsigned char *)[sKEY UTF8String], (unsigned long)sKEY.length, (const unsigned char *)[sIV UTF8String], (unsigned long)sIV.length, (const unsigned char *)[sAAD UTF8String], (unsigned long)sAAD.length, dTE.bytes, eT, eTL, tag, taglen);
+		}
+
+		switch (_outputformat) {
+		    case NBSCrypto_CIPHER_IO_BASE64:{
+			[self setTAG:[self _base64FromChar:tag withLength:taglen]];
+			r = [self _base64FromChar:eT withLength:eTL];
+			break;
+		    }
+		    case NBSCrypto_CIPHER_IO_HEX:{
+			break;
+		    }
+		}
+
+	    }
+
 	    break;
 	}
 #pragma mark CHACHA8

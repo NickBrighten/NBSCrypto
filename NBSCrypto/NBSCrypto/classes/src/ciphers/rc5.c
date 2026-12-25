@@ -12,7 +12,7 @@
 const struct cipher_descriptor rc5_desc =
 {
     "rc5",
-    26,
+    27,
     1, 128, 8, 12,
     &rc5_setup,
     &rc5_encrypt,

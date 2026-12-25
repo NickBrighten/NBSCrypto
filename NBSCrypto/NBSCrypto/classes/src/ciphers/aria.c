@@ -11,7 +11,7 @@
 const struct cipher_descriptor aria_desc =
 {
     "aria",
-    4,
+    5,
     16, 32, 16, 12,
     &aria_setup,
     &aria_encrypt,

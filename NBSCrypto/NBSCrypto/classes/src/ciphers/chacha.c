@@ -11,7 +11,7 @@
 const struct cipher_descriptor chacha_desc =
 {
     "chacha",
-    9,
+    10,
     16, 32, 16, 20,
     NULL,
     NULL,

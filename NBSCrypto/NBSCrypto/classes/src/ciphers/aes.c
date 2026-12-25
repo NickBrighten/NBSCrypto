@@ -11,7 +11,7 @@
 const struct cipher_descriptor aes_desc =
 {
     "aes",
-    1,
+    2,
     16, 32, 16, 10,
     &aes_setup,
     &aes_encrypt,
