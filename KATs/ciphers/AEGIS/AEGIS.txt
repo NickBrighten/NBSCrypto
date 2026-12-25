@@ -29,6 +29,7 @@ LEN           : 16
 MSG           : "0123456789abcdef"
 KEY           : "0123456789abcdef"
 IV            : "0123456789abcdef"
+ADD           : "0123456789abcdef"
 OUT - base64  : gL3g7oweJ0nmqkFRNYXwaQ==
 TAG - base64  : pUQ/99YF4VVjdNhRwYQlsRUXrYrOaSrhUTzRwUqwqvg=
 
