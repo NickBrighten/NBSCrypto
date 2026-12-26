@@ -9,7 +9,7 @@
 </sup>
 
 # NBSCrypto - Lightweight Cryptography Framework for Apple Platforms
-**NBSCrypto** is an open-source, zero-dependency cryptography library written in **C and Objective-C** for **iOS, iPadOS, macOS, tvOS and watchOS**. Designed for seamless intregation into **Swift** and **Objective-C** projects via `.framework` and/or `.xcframework`. It provides a wide collection of symmetric block and stream ciphers, cryptography hash functions, key derivation function (KDFs), and message authentication codes (MACs).
+**NBSCrypto** is an open-source, zero-dependency cryptography library written in **C and Objective-C** for **iOS, iPadOS, macOS, tvOS and watchOS**. Designed for seamless intregation into **Swift** and **Objective-C** projects via `.framework` and/or `.xcframework`. It provides a wide collection of symmetric block and stream ciphers, cryptography hash functions, key derivation functions (KDFs), and message authentication codes (MACs).
 <br/>
 <br/>
 
