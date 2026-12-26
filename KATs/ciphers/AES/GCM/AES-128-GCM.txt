@@ -1,0 +1,36 @@
+╭╮╷╭╮ ╭─╮╭─╴╭─╮╷ ╷╭─╮╶┬╴╭─╮
+│╰┤├┴╮╰─╮│  ├┬╯╰┬╯├─╯ │ │ │
+╵ ╵╰─╯╰─╯╰─╴╵╰╴ ╵ ╵   ╵ ╰─╯
+
+###########################
+##   AES-128-GCM - KAT   ##
+###########################
+
+
+LEN           : 1
+MSG           : " "
+KEY           : "0123456789abcdef"
+IV / NONCE    : "0123456789ab"
+AAD / HEADER  : "0123456789abcdef"
+TAG - base64  : e/OvtPxV0Puw7JRbLpRvuw==
+OUT - base64  : Yg==
+---------------------------
+
+LEN           : 5
+MSG           : "H    "
+KEY           : "0123456789abcdef"
+IV / NONCE    : "0123456789ab"
+AAD / HEADER  : "0123456789abcdef"
+TAG - base64  : dFDw+qYV4zl/Y7Ivj0Io8g==
+OUT - base64  : CsIKZdk=
+---------------------------
+
+LEN           : 16
+MSG           : "0123456789abcdef"
+KEY           : "0123456789abcdef"
+IV / NONCE    : "0123456789ab"
+AAD / HEADER  : "0123456789abcdef"
+TAG - base64  : cUAz9kZK27YNMr6fMNDN0Q==
+OUT - base64  : ctMYds2/uvS3b/DSxshd5A==
+
+###########################
