@@ -1,0 +1,36 @@
+╭╮╷╭╮ ╭─╮╭─╴╭─╮╷ ╷╭─╮╶┬╴╭─╮
+│╰┤├┴╮╰─╮│  ├┬╯╰┬╯├─╯ │ │ │
+╵ ╵╰─╯╰─╯╰─╴╵╰╴ ╵ ╵   ╵ ╰─╯
+
+###########################
+###   AEGIS-256 - KAT   ###
+###########################
+
+
+LEN           : 1
+MSG           : " "
+KEY           : "0123456789abcdef"
+IV            : "0123456789abcdef"
+ADD           : "0123456789abcdef"
+OUT - base64  : IA==
+TAG - base64  : WjpytngMcKtd0J0hFH7RQ5KjsIJdMrRHRlXRidqGoGI=
+---------------------------
+
+LEN           : 5
+MSG           : "H    "
+KEY           : "0123456789abcdef"
+IV            : "0123456789abcdef"
+ADD           : "0123456789abcdef"
+OUT - base64  : SOZrBUI=
+TAG - base64  : nuwMwVJ6bKwrXRx2icDvhDmN+oqFxl0WfH0MYTyEVTw=
+---------------------------
+
+LEN           : 16
+MSG           : "0123456789abcdef"
+KEY           : "0123456789abcdef"
+IV            : "0123456789abcdef"
+ADD           : "0123456789abcdef"
+OUT - base64  : MPd5Flbcv1YvblMwGYXS6Q==
+TAG - base64  : /hH4mezdPe42QBr2v1QDrN9ryMkNrMISnzPLXb5h/TM=
+
+###########################
